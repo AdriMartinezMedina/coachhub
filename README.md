@@ -24,6 +24,7 @@ guardan en tu dispositivo).
 | [docs/PUBLICACION.md](./docs/PUBLICACION.md)         | Compilar y publicar las apps en Google Play y App Store      |
 | [docs/FASE8.md](./docs/FASE8.md)                     | Backlog: comunidad, CMS, push y premium                      |
 | [docs/ROADMAP.md](./docs/ROADMAP.md)                 | Plan para pasar a producto                                   |
+| [CONTRIBUTING.md](./CONTRIBUTING.md)                 | Ramas (`master`, `develop`, `feature/*`) y cómo publicar     |
 
 ## Puesta en marcha
 
