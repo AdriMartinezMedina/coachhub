@@ -1,0 +1,10 @@
+.nuxt
+.output
+dist
+node_modules
+package-lock.json
+
+android
+ios
+resources
+.output

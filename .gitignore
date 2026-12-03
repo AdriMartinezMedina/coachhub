@@ -1,0 +1,34 @@
+# Dependencias y builds
+node_modules
+.nuxt
+.output
+dist
+.data
+
+# Generado en el build (scripts/build-content-index.mjs)
+public/content-index.json
+
+# Residuos de @capacitor/assets para PWA: la PWA usa el manifest de @vite-pwa
+icons/
+public/manifest.webmanifest
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Registros y resultados de pruebas
+*.log
+test-results
+playwright-report
+
+# Notas de trabajo locales (no forman parte del proyecto)
+prompt_inicial.md
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea
+.vscode/*
+!.vscode/extensions.json
+.vercel

@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+@import '@nuxt/ui';
+
+@theme static {
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  --color-grass-50: #f0fdf4;
+  --color-grass-100: #dcfce7;
+  --color-grass-200: #bbf7d0;
+  --color-grass-300: #86efac;
+  --color-grass-400: #4ade80;
+  --color-grass-500: #22c55e;
+  --color-grass-600: #16a34a;
+  --color-grass-700: #15803d;
+  --color-grass-800: #166534;
+  --color-grass-900: #14532d;
+  --color-grass-950: #052e16;
+}
+
+:root {
+  --ui-primary: var(--color-grass-800);
+}
+.dark {
+  --ui-primary: var(--color-grass-400);
+}
+
+.prose-content h2 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.prose-content ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-content ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-content li {
+  margin-bottom: 0.25rem;
+}
+.prose-content p {
+  line-height: 1.65;
+}
+
+.board-el:focus-visible {
+  outline: 0.5px solid #1d4ed8;
+  outline-offset: 0.5px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  background: #1d4ed8;
+  color: #fff;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+html,
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a,
+[role='button'] {
+  touch-action: manipulation;
+}
