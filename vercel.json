@@ -4,7 +4,7 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run generate:web",
   "outputDirectory": ".output/public",
-  "rewrites": [{ "source": "/((?!.*\.).*)", "destination": "/200.html" }],
+  "rewrites": [{ "source": "/(.*)", "destination": "/200.html" }],
   "headers": [
     {
       "source": "/(.*)",
