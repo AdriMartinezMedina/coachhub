@@ -10,7 +10,7 @@ tácticas, pedagogía por edad, imprevistos de partido y glosario), **preparar**
 táctica, constructor de sesiones y cronómetro) y **gestionar** (plantilla, asistencia, convocatoria, modo partido e
 informe). Funciona sin conexión, como PWA instalable y como app Android/iOS con Capacitor.
 
-🌐 **Demo:** [coachhub-amm.vercel.app](https://coachhub-amm.vercel.app) (modo local: no hace falta cuenta, los datos se
+🌐 **Demo:** [coachhub-tawny.vercel.app](https://coachhub-tawny.vercel.app) (modo local: no hace falta cuenta, los datos se
 guardan en tu dispositivo).
 
 ## Documentación
