@@ -21,7 +21,7 @@ export const contentSections: Record<ContentSectionKey, SectionConfig> = {
     collection: 'exercises',
     contentPrefix: '/exercises',
     route: '/ejercicios',
-    icon: 'i-lucide-clipboard-list',
+    icon: 'i-lucide-dumbbell',
   },
   tactics: {
     collection: 'tactics',
