@@ -159,11 +159,11 @@ petición externa y dejaba la app sin iconos sin conexión.
 
 ## 9. Verificación
 
-| Comprobación                                 | Resultado                                                                                     |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| `npm run lint`                               | 0 errores, 0 avisos                                                                           |
-| `npm run typecheck`                          | sin errores                                                                                   |
-| `npm test` (Vitest)                          | 57/57                                                                                         |
-| `npm run test:e2e` (Playwright)              | 128/128 (incluye axe WCAG 2.1 AA en 36 rutas × móvil, escritorio y móvil oscuro)              |
-| `npm run cap:sync`                           | sin errores ni cambios en los proyectos nativos                                               |
-| Capturas después (`docs/screenshots/after/`) | 238 capturas webp (móvil, tablet y escritorio, claro y oscuro), ninguna con scroll horizontal |
+| Comprobación                                 | Resultado                                                                                                |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `npm run lint`                               | 0 errores; 2 avisos `vue/html-self-closing` en `<input />` (prettier reescribe la forma que pide ESLint) |
+| `npm run typecheck`                          | sin errores                                                                                              |
+| `npm test` (Vitest)                          | 57/57                                                                                                    |
+| `npm run test:e2e` (Playwright)              | 128/128 (incluye axe WCAG 2.1 AA en 36 rutas × móvil, escritorio y móvil oscuro)                         |
+| `npm run cap:sync`                           | sin errores ni cambios en los proyectos nativos                                                          |
+| Capturas después (`docs/screenshots/after/`) | 238 capturas webp (móvil, tablet y escritorio, claro y oscuro), ninguna con scroll horizontal            |
