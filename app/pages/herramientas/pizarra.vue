@@ -50,12 +50,18 @@ const name = ref('')
 const currentId = ref<string | null>(null)
 const status = ref<'saved' | 'exportFailed' | null>(null)
 const board = ref<InstanceType<typeof TacticalBoard> | null>(null)
+/** Nombre y datos tal como están guardados; 
+ull si la pizarra aún no se ha guardado. */
+const savedState = ref<string | null>(null)
+const snapshot = () => JSON.stringify({ name: name.value.trim(), data: data.value })
 
 const fieldOptions = computed(() =>
   boardFields.map((f) => ({ label: t(`tools.board.field.${f}`), value: f })),
 )
 
 function load(id: string | undefined) {
+  // Al guardar una pizarra nueva la URL pasa a llevar su id: ya está cargada, no se recarga.
+  if (id && id === currentId.value) return
   const doc = id ? store.get(id) : undefined
   if (doc?.kind === 'board') {
     history.value = createHistory(doc.data)
@@ -66,6 +72,7 @@ function load(id: string | undefined) {
     name.value = ''
     currentId.value = null
   }
+  savedState.value = doc?.kind === 'board' ? snapshot() : null
   status.value = null
 }
 watch(
@@ -102,6 +109,7 @@ async function save() {
     currentId.value = await store.createBoard(finalName, data.value)
     await navigateTo({ query: { id: currentId.value } }, { replace: true })
   }
+  savedState.value = snapshot()
   status.value = 'saved'
 }
 
@@ -118,7 +126,11 @@ async function exportPng() {
 const startNew = () => navigateTo('/herramientas/pizarra')
 const isDesktop = useMediaQuery('(min-width: 64rem)')
 const iconOf = (k: BoardTool) => TOOLS.find((x) => x.key === k)!.icon
-const dirty = computed(() => status.value !== 'saved' && !isEmptyBoard(data.value))
+const dirty = computed(() =>
+  savedState.value === null ? !isEmptyBoard(data.value) : snapshot() !== savedState.value,
+)
+// Si se cambia algo (también el nombre) después de guardar, el aviso «Guardado» deja de valer.
+watch(dirty, (d) => d && status.value === 'saved' && (status.value = null))
 </script>
 
 <template>

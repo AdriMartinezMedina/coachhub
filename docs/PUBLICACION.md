@@ -9,7 +9,7 @@ npm run cap:ios       # abre Xcode (solo macOS)
 npm run cap:assets    # regenera iconos y splash desde resources/
 ```
 
-Iconos y splash salen de `resources/icon.svg` y `resources/splash.svg` (provisionales). Para los definitivos, sustituye `resources/icon.png` (1024×1024) y `resources/splash.png` (2732×2732) y ejecuta `npm run cap:assets`.
+Iconos y splash salen de `resources/` con el logo del rediseño 0.9.0 (trofeo blanco sobre verde `pitch-700`; en modo oscuro, trofeo `pitch-400` sobre `turf-950`): `icon.png` y `icon-dark.png` (1024×1024), `splash.png` y `splash-dark.png` (2732×2732). `icon.svg` y `splash.svg` son las fuentes del modo claro. Si cambias alguno, ejecuta `npm run cap:assets`.
 
 ## Probar
 
