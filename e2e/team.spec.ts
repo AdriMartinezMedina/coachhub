@@ -33,6 +33,8 @@ test('plantilla y asistencia: añade jugadores, pasa lista y ve el porcentaje', 
   await page.reload()
   await expect(page.getByTestId('attendance-summary')).toContainText('1 ausentes')
 
+  // Los detalles no llevan la navegación de equipo: se vuelve por el enlace «Volver».
+  await page.getByRole('link', { name: 'Volver a Entrenamientos' }).click()
   await page.getByTestId('team-nav-squad').click()
   await expect(page.getByTestId('player-list')).toContainText('Asistencia 0%')
   await expect(page.getByTestId('player-list')).toContainText('Asistencia 100%')
@@ -55,16 +57,20 @@ test('partido: convoca, registra eventos, sugiere guía y genera el informe', as
   await page.getByTestId('match-start').click()
   await expect(page.getByTestId('match-clock')).toBeVisible()
 
+  // Registro en dos toques: tipo de evento → jugador (en la hoja inferior en móvil).
   await page.getByTestId('event-type-goal').click()
-  await page.getByTestId('event-player').click()
-  await page.getByRole('option', { name: /Biel Soler/ }).click()
-  await page.getByTestId('event-add').click()
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /Biel Soler/ })
+    .click()
   await expect(page.getByTestId('match-score')).toHaveText('1 - 0')
+  await expect(page.getByRole('status').filter({ hasText: 'Deshacer' })).toBeVisible()
 
   await page.getByTestId('event-type-red').click()
-  await page.getByTestId('event-player').click()
-  await page.getByRole('option', { name: /Ana López/ }).click()
-  await page.getByTestId('event-add').click()
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: /Ana López/ })
+    .click()
   const suggestion = page.getByTestId('match-suggestion')
   await expect(suggestion).toBeVisible()
   await expect(
