@@ -1,6 +1,6 @@
 {
   "name": "coachhub",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "private": true,
   "type": "module",
   "description": "Recursos y herramientas para entrenadores de fútbol: contenido por edad, ejercicios con diagramas, pizarra táctica, sesiones, cronómetro y gestión de equipo. PWA y apps con Capacitor.",
