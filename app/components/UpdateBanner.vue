@@ -2,28 +2,27 @@
 const { t } = useI18n()
 const { $pwa } = useNuxtApp()
 const dismissed = ref(false)
+const root = ref<HTMLElement | null>(null)
+useBannerSpace('update', root)
 </script>
 
 <template>
   <div
     v-if="$pwa?.needRefresh && !dismissed"
+    ref="root"
     role="status"
-    class="fixed inset-x-4 bottom-20 z-40 flex items-center gap-2 rounded-lg border border-default bg-elevated p-3 shadow-lg lg:bottom-4 lg:left-auto lg:max-w-sm print:hidden"
+    class="fixed inset-x-3 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-40 flex flex-wrap items-center gap-3 rounded-2xl border border-default bg-default p-3 pl-4 shadow-raised lg:inset-x-auto lg:right-6 lg:bottom-6 lg:max-w-sm print:hidden"
   >
-    <p class="flex-1 text-sm">{{ t('update.message') }}</p>
-    <UButton
-      size="sm"
-      :label="t('update.action')"
-      class="min-h-11"
-      @click="$pwa.updateServiceWorker()"
-    />
-    <UButton
-      size="sm"
-      color="neutral"
-      variant="ghost"
-      class="min-h-11"
-      :label="t('update.dismiss')"
-      @click="dismissed = true"
-    />
+    <span class="icon-tile size-10"><UIcon name="i-lucide-sparkles" class="size-5" /></span>
+    <p class="min-w-0 flex-1 text-sm font-medium text-highlighted">{{ t('update.message') }}</p>
+    <div class="flex gap-2">
+      <UButton :label="t('update.action')" @click="$pwa.updateServiceWorker()" />
+      <UButton
+        color="neutral"
+        variant="ghost"
+        :label="t('update.dismiss')"
+        @click="dismissed = true"
+      />
+    </div>
   </div>
 </template>

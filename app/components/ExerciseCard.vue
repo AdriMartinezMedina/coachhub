@@ -6,29 +6,45 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <NuxtLink
-    :to="contentPathToRoute(entry.path)"
-    class="flex min-h-11 flex-col gap-2 rounded-lg border border-default p-4 transition hover:border-primary focus-visible:outline-2 focus-visible:outline-primary"
-  >
-    <div class="flex items-start justify-between gap-2">
-      <h3 class="font-semibold">{{ entry.title }}</h3>
-      <UBadge :label="t(`exercises.category.${entry.category}`)" color="primary" variant="subtle" />
+  <article class="card-link relative flex h-full flex-col gap-3 p-4">
+    <div class="flex items-start gap-3">
+      <span
+        class="size-14 flex-none overflow-hidden rounded-xl bg-primary-soft md:size-16"
+        :class="entry.diagram ? '' : 'grid place-items-center text-primary'"
+      >
+        <ExerciseDiagram v-if="entry.diagram" :diagram="entry.diagram" :label="entry.title" thumb />
+        <UIcon v-else :name="contentSections.exercises.icon" class="size-6" />
+      </span>
+      <div class="min-w-0 flex-1">
+        <p class="text-[13px] font-medium text-muted">
+          {{ t(`exercises.category.${entry.category}`) }}
+        </p>
+        <h3 class="text-[17px] leading-6 font-semibold">
+          <NuxtLink :to="contentPathToRoute(entry.path)" class="stretched-link">
+            {{ entry.title }}
+          </NuxtLink>
+        </h3>
+        <p class="mt-1 line-clamp-2 text-sm text-muted">{{ entry.summary }}</p>
+      </div>
     </div>
-    <p class="line-clamp-2 text-sm text-muted">{{ entry.summary }}</p>
-    <ul class="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
-      <li class="flex items-center gap-1">
+    <ul
+      class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-medium text-muted"
+    >
+      <li>
+        <UBadge :label="t(`level.${entry.level}`)" color="primary" variant="subtle" />
+      </li>
+      <li class="flex items-center gap-1.5">
         <UIcon name="i-lucide-users" class="size-4" />
         {{ entry.players.min }}–{{ entry.players.max }}
       </li>
-      <li class="flex items-center gap-1">
+      <li class="flex items-center gap-1.5">
         <UIcon name="i-lucide-clock" class="size-4" />
         {{ t('exercises.minutes', { n: entry.durationMin }) }}
       </li>
-      <li class="flex items-center gap-1">
+      <li class="flex items-center gap-1.5">
         <UIcon name="i-lucide-flame" class="size-4" />
         {{ t(`exercises.intensity.${entry.intensity}`) }}
       </li>
-      <li>{{ t(`level.${entry.level}`) }}</li>
     </ul>
-  </NuxtLink>
+  </article>
 </template>

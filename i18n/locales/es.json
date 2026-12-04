@@ -20,7 +20,20 @@
     "glossary": "Glosario",
     "tools": "Herramientas",
     "myZone": "Mi zona",
-    "skip": "Saltar al contenido"
+    "skip": "Saltar al contenido",
+    "areas": {
+      "know": "Saber",
+      "prepare": "Preparar",
+      "manage": "Gestionar",
+      "zone": "Mi zona"
+    },
+    "board": "Pizarra táctica",
+    "sessions": "Sesiones",
+    "timer": "Cronómetro",
+    "team": "Mi equipo",
+    "allSections": "Todas las secciones",
+    "moreHint": "Saber, preparar y gestionar tu equipo.",
+    "backTo": "Volver a {label}"
   },
   "sections": {
     "methodologies": "Métodos y metodologías de entrenamiento.",
@@ -43,7 +56,32 @@
     "subtitle": "Todo lo que necesitas para preparar y dirigir a tu equipo.",
     "recommended": "Recomendado para ti",
     "recommendedAll": "Elige tu categoría en Ajustes para afinar las sugerencias.",
-    "recommendedFor": "Seleccionado para la categoría {age}."
+    "recommendedFor": "Seleccionado para la categoría {age}.",
+    "live": "EN VIVO",
+    "quick": {
+      "newSession": "Nueva sesión",
+      "board": "Pizarra",
+      "timer": "Cronómetro",
+      "team": "Mi equipo"
+    },
+    "areas": {
+      "know": "Aprende el juego y cómo enseñarlo",
+      "prepare": "Diseña tus entrenamientos",
+      "manage": "Tu equipo"
+    },
+    "field": "En el campo",
+    "explore": "Explora",
+    "liveMatch": "Partido contra {rival}",
+    "backToMatch": "Volver al partido",
+    "change": "Cambiar",
+    "changeCategory": "Cambiar categoría",
+    "quickHint": {
+      "newSession": "Plan de entrenamiento",
+      "board": "Dibuja una jugada",
+      "timer": "Tiempos y descansos",
+      "team": "Plantilla y partidos",
+      "players": "{n} jugadores"
+    }
   },
   "search": {
     "placeholder": "Buscar ejercicios, tácticas, guías…",
@@ -51,14 +89,32 @@
     "title": "Búsqueda",
     "resultsFor": "Resultados para «{term}»",
     "typeSomething": "Escribe algo para buscar",
-    "noResults": "Sin resultados"
+    "noResults": "Sin resultados",
+    "summary": "{n} resultados en {s} secciones",
+    "searching": "Buscando…",
+    "hint": "Busca entre ejercicios, tácticas, guías y el glosario. Funciona sin conexión.",
+    "clear": "Borrar búsqueda",
+    "jumpTo": "Ir a la sección",
+    "seeAllIn": "Ver en {section}",
+    "seeMore": "Ver los {n} de {section}",
+    "seeLess": "Ver menos"
   },
   "content": {
     "empty": "No hay contenido que coincida",
     "emptyHint": "Prueba con otros filtros o términos de búsqueda.",
     "related": "Contenido relacionado",
     "updated": "Actualizado",
-    "notFound": "Contenido no encontrado"
+    "notFound": "Contenido no encontrado",
+    "count": "Ningún contenido | 1 contenido | {n} contenidos",
+    "sheet": "Ficha",
+    "readingTime": "{n} min de lectura",
+    "tags": "Etiquetas",
+    "onThisPage": "En esta página",
+    "backTo": "Volver a {section}",
+    "loading": "Cargando contenido…",
+    "search": "Buscar",
+    "decision": "Decisión recomendada",
+    "notFoundHint": "Puede que el enlace no sea correcto o que el contenido se haya movido."
   },
   "exercises": {
     "category": {
@@ -78,7 +134,6 @@
     "categoryLabel": "Tipo de ejercicio",
     "intensityLabel": "Intensidad",
     "playersLabel": "Jugadores",
-    "playersPlaceholder": "Nº de jugadores",
     "durationLabel": "Duración",
     "allCategories": "Todos los tipos",
     "allIntensities": "Cualquier intensidad",
@@ -92,13 +147,27 @@
     "material": "Material",
     "diagram": "Diagrama",
     "diagramLabel": "Diagrama del ejercicio {title}",
-    "legend": "Azul: equipo · Rojo: oponentes · Amarillo: comodín · Verde: portero. Flecha discontinua: pase · punteada: desplazamiento · continua: conducción · gruesa: disparo.",
     "video": "Vídeo",
     "videoPlay": "Reproducir vídeo",
     "videoPrivacy": "Se carga desde YouTube sin cookies al pulsar.",
     "videoTitle": "Vídeo: {title}",
     "rate": "Tu valoración",
-    "stars": "{n} de 5 estrellas"
+    "stars": "{n} de 5 estrellas",
+    "fewerPlayers": "Un jugador menos",
+    "morePlayers": "Un jugador más",
+    "anyPlayers": "Cualquiera",
+    "nPlayers": "{n} jugadores",
+    "legendLabel": "Leyenda del diagrama",
+    "legendItems": {
+      "player": "Tu equipo",
+      "opponent": "Rival",
+      "neutral": "Comodín",
+      "gk": "Portero",
+      "pass": "Pase",
+      "run": "Desplazamiento",
+      "dribble": "Conducción",
+      "shot": "Disparo"
+    }
   },
   "zone": {
     "favorites": "Favoritos",
@@ -125,7 +194,7 @@
     "removeFromCollection": "Quitar de la colección",
     "itemCount": "{n} elementos",
     "hello": "Hola, {name}",
-    "localModeTitle": "Datos guardados en este dispositivo",
+    "localModeTitle": "Modo local: tus datos se guardan en este dispositivo",
     "localModeText": "La cuenta en la nube no está configurada en este entorno. Tus favoritos, colecciones y ajustes se guardan localmente.",
     "signInTitle": "Accede para sincronizar",
     "signInText": "Tus favoritos y colecciones se guardan en este dispositivo y se sincronizan al iniciar sesión.",
@@ -150,7 +219,39 @@
     },
     "ageGroup": "Categoría que entrenas",
     "ageGroupHelp": "Se usará para recomendarte contenido.",
-    "noPreference": "Sin preferencia"
+    "noPreference": "Sin preferencia",
+    "subtitle": "Tus favoritos, colecciones y ajustes, siempre a mano.",
+    "favoritesHint": "Ejercicios y guías guardados",
+    "totalItems": "{n} elementos en total",
+    "localSaved": "Guardado",
+    "recentFavorites": "Últimos favoritos",
+    "yourCollections": "Tus colecciones",
+    "seeAll": "Ver todas",
+    "seeAllN": "Ver los {n}",
+    "favoritesCount": "{n} contenidos guardados. Toca el corazón para quitarlos.",
+    "exploreExercises": "Explorar ejercicios",
+    "removeFavorite": "Quitar de favoritos: {title}",
+    "newCollection": "Nueva colección",
+    "newCollectionPlaceholder": "Ej.: Alevín · Primer trimestre",
+    "noCollectionsCreateHint": "Escribe un nombre arriba para crear la primera.",
+    "andMore": "y {n} más",
+    "notFoundHint": "Puede que la hayas eliminado o que el enlace no sea correcto.",
+    "remove": "Quitar",
+    "removeFromCollectionNamed": "Quitar «{title}» de la colección",
+    "toCollection": "A colección",
+    "confirmDelete": {
+      "title": "¿Eliminar «{name}»?",
+      "text": "Se borra la colección, no su contenido: los {n} ejercicios y guías siguen en CoachHub.",
+      "action": "Eliminar colección"
+    },
+    "groups": {
+      "profile": "Perfil",
+      "appearance": "Apariencia",
+      "training": "Entrenamiento",
+      "privacy": "Privacidad"
+    },
+    "nameHelp": "Así te saludamos en Inicio y en Mi zona.",
+    "themeHint": "Claro se lee mejor a pleno sol."
   },
   "tools": {
     "back": "Herramientas",
@@ -162,7 +263,18 @@
       "timer": "Cronómetro",
       "timerDesc": "Intervalos y bloques de sesión con aviso sonoro y vibración.",
       "team": "Equipo y partido",
-      "teamDesc": "Plantilla, asistencia, convocatorias y modo partido con informe."
+      "teamDesc": "Plantilla, asistencia, convocatorias y modo partido con informe.",
+      "resume": "Para retomar",
+      "all": "Todas las herramientas",
+      "lastSession": "Última sesión",
+      "lastBoard": "Última pizarra",
+      "nextMatch": "Próximo partido",
+      "liveMatch": "Partido en juego",
+      "edited": "Editada el {date}",
+      "boardsN": "Sin pizarras guardadas | 1 pizarra guardada | {n} pizarras guardadas",
+      "sessionsN": "Sin sesiones | 1 sesión | {n} sesiones",
+      "playersN": "Sin jugadores | 1 jugador | {n} jugadores",
+      "timerStat": "Intervalos o bloques de una sesión"
     },
     "board": {
       "title": "Pizarra táctica",
@@ -211,7 +323,14 @@
       "mySaved": "Mis pizarras",
       "empty": "Todavía no has guardado ninguna pizarra",
       "open": "Abrir",
-      "delete": "Eliminar pizarra"
+      "delete": "Eliminar pizarra",
+      "group": {
+        "pieces": "Piezas",
+        "strokes": "Trazos",
+        "zone": "Zona y borrar"
+      },
+      "export": "Exportar",
+      "unsaved": "Sin guardar"
     },
     "sessions": {
       "title": "Constructor de sesiones",
@@ -247,14 +366,28 @@
       "notFound": "Sesión no encontrada",
       "notFoundHint": "Puede que se haya eliminado.",
       "delete": "Eliminar sesión",
-      "autosaved": "Los cambios se guardan automáticamente"
+      "autosaved": "Los cambios se guardan automáticamente",
+      "newPlaceholder": "Ej.: Martes · Presión tras pérdida",
+      "blocksN": "Sin bloques | 1 bloque | {n} bloques",
+      "timelineLabel": "{n} bloques, {total} minutos en total",
+      "tone": {
+        "low": "Intensidad baja",
+        "medium": "Media",
+        "high": "Alta",
+        "custom": "Bloque propio"
+      },
+      "library": "Biblioteca de ejercicios",
+      "duration": "Duración",
+      "startsAt": "Empieza en el minuto {n}",
+      "saved": "Guardado en este dispositivo",
+      "minuteShort": "min {n}"
     },
     "timer": {
       "title": "Cronómetro de sesión",
       "modeIntervals": "Intervalos",
       "modeSession": "Sesión guardada",
-      "work": "Trabajo (s)",
-      "rest": "Descanso (s)",
+      "work": "Trabajo",
+      "rest": "Descanso",
       "rounds": "Rondas",
       "workLabel": "Trabajo",
       "restLabel": "Descanso",
@@ -271,7 +404,12 @@
       "noSessions": "Aún no tienes sesiones guardadas",
       "noSessionsHint": "Crea una en el constructor de sesiones.",
       "segmentCount": "Tramo {i} de {n}",
-      "totalTime": "Tiempo total: {time}"
+      "totalTime": "Tiempo total: {time}",
+      "modeLabel": "Modo del cronómetro",
+      "running": "En marcha",
+      "intervals": "Intervalos",
+      "seconds": "segundos",
+      "alerts": "Avisos"
     },
     "team": {
       "title": "Equipo y partido",
@@ -397,7 +535,57 @@
       "shareScore": "{team} {gf}-{ga} {rival}",
       "nobody": "—",
       "none": "Ninguno",
-      "subLine": "Sale {out} · entra {in}"
+      "subLine": "Sale {out} · entra {in}",
+      "description": "Tu plantilla, la asistencia a los entrenamientos y los partidos, en un solo sitio.",
+      "positionsPlural": {
+        "gk": "Porteros",
+        "def": "Defensas",
+        "mid": "Centrocampistas",
+        "fwd": "Delanteros"
+      },
+      "newTraining": "Nuevo entrenamiento",
+      "newMatch": "Nuevo partido",
+      "notTaken": "Sin pasar lista",
+      "markedOf": "{n} de {total} marcados",
+      "savedLocal": "Guardado en este dispositivo",
+      "takeAttendance": "Pasar lista",
+      "summary": "Resumen",
+      "notCalled": "No convocado",
+      "substitute": "Suplente",
+      "benchList": "Banquillo: {names}",
+      "startersFull": "Ya tienes 11 titulares. Quita uno para elegir a otro.",
+      "logEvent": "Registrar evento",
+      "logHint": "Toca el tipo y luego el jugador · minuto {m}′",
+      "who": {
+        "goal": "¿Quién marca?",
+        "yellow": "¿A quién?",
+        "red": "¿A quién?",
+        "injury": "¿Quién se ha lesionado?",
+        "subOut": "¿Quién sale?",
+        "subIn": "¿Quién entra? · sale {name}"
+      },
+      "undo": "Deshacer",
+      "minuteDown": "Restar un minuto",
+      "minuteUp": "Sumar un minuto",
+      "liveBadge": "En vivo",
+      "pausedBadge": "Pausado",
+      "finalBadge": "Final",
+      "eventsN": "Sin eventos | 1 evento | {n} eventos",
+      "goalsFor": "Goles a favor",
+      "goalsAgainst": "Goles en contra",
+      "logged": "{type} · {player} · {min}′",
+      "close": "Cerrar",
+      "noteHint": "Escribe la nota",
+      "statusLabel": "Estado de {name}",
+      "backToList": "Volver a {list}",
+      "venue": "Lugar",
+      "statusPlural": {
+        "present": "Presentes",
+        "excused": "Justificados",
+        "absent": "Ausentes",
+        "none": "Sin marcar"
+      },
+      "us": "Mi equipo"
     }
   },
   "filters": {
@@ -406,7 +594,14 @@
     "level": "Nivel",
     "age": "Categoría",
     "allLevels": "Todos los niveles",
-    "allAges": "Todas las categorías"
+    "allAges": "Todas las categorías",
+    "clear": "Limpiar filtros",
+    "all": "Todos",
+    "title": "Filtros",
+    "clearN": "Limpiar filtros ({n})",
+    "showResults": "Ver resultados | Ver 1 resultado | Ver {n} resultados",
+    "yourAge": "{age} · tu categoría",
+    "remove": "Quitar filtro {label}"
   },
   "level": {
     "basic": "Básico",
@@ -424,10 +619,30 @@
   },
   "settings": {
     "language": "Idioma",
-    "theme": "Cambiar tema"
+    "theme": "Cambiar tema",
+    "switchLanguage": "Cambiar idioma: English"
   },
   "placeholder": {
-    "soon": "Esta sección estará disponible en próximas fases."
+    "badge": "En preparación",
+    "title": "Estamos preparando {section}",
+    "text": "Esta sección llegará en una próxima versión. Mientras tanto, esto ya está disponible y te puede servir:",
+    "backHome": "Volver al inicio",
+    "available": "Ya disponible",
+    "others": "Otras secciones de Saber",
+    "links": {
+      "goalkeeperExercises": "Ejercicios de porteros",
+      "physicalExercises": "Ejercicios físicos",
+      "glossary": "Glosario",
+      "board": "Pizarra táctica",
+      "timer": "Cronómetro",
+      "methodologies": "Metodologías",
+      "sessions": "Sesiones",
+      "exercises": "Ejercicios",
+      "teaching": "Enseñar",
+      "matchSituations": "Imprevistos de partido",
+      "tactics": "Tácticas",
+      "team": "Partidos del equipo"
+    }
   },
   "offline": {
     "badge": "Sin conexión",
@@ -445,5 +660,28 @@
     "body": "Si lo activas, registramos qué pantallas y funciones se usan, sin texto libre ni datos personales. Puedes desactivarlo cuando quieras y se borra lo pendiente.",
     "accept": "Aceptar",
     "decline": "No, gracias"
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "retry": "Reintentar",
+    "done": "Listo",
+    "decrease": "Restar a {label}",
+    "increase": "Sumar a {label}"
+  },
+  "tactics": {
+    "tabs": {
+      "label": "Tipo de contenido táctico",
+      "all": "Todo",
+      "system": "Sistemas",
+      "phase": "Fases",
+      "principle": "Principios"
+    }
+  },
+  "glossary": {
+    "index": "Índice alfabético"
+  },
+  "situations": {
+    "placeholder": "¿Qué está pasando? Ej.: lesión, árbitro…",
+    "offlineTip": "Estas guías funcionan sin conexión: ábrelas una vez con cobertura y tenlas a mano en el banquillo."
   }
 }

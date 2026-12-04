@@ -5,19 +5,23 @@ test.use({ locale: 'es-ES' })
 test('filtros combinables que persisten en la URL', async ({ page }) => {
   await page.goto('/ejercicios')
   await expect(page.getByText(/\d+ ejercicios/)).toBeVisible()
+  // En móvil los filtros viven en una hoja inferior.
+  await page.getByTestId('filters-open').click()
   await page.getByLabel('Jugadores', { exact: true }).fill('5')
-  await page.getByLabel('Duración').click()
-  await page.getByRole('option', { name: 'Hasta 15 min' }).click()
+  await page.getByRole('button', { name: 'Hasta 15 min' }).click()
   await expect(page).toHaveURL(/pl=5/)
   await expect(page).toHaveURL(/dur=15/)
+  await page.getByRole('button', { name: /^Ver \d+ resultados?$/ }).click()
   await expect(page.getByRole('heading', { name: 'Rondo 4 contra 1' })).toBeVisible()
   await expect(
     page.getByRole('heading', { name: 'Rueda de remates con diferentes pasadores' }),
   ).toHaveCount(0)
 
   await page.reload()
-  await expect(page.getByLabel('Jugadores', { exact: true })).toHaveValue('5')
   await expect(page.getByRole('heading', { name: 'Rondo 4 contra 1' })).toBeVisible()
+  await page.getByTestId('filters-open').click()
+  await expect(page.getByLabel('Jugadores', { exact: true })).toHaveValue('5')
+  await page.getByRole('button', { name: /^Ver \d+ resultados?$/ }).click()
 
   await page.getByRole('button', { name: /Limpiar filtros/ }).click()
   await expect(page).not.toHaveURL(/pl=/)

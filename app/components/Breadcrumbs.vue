@@ -5,5 +5,5 @@ defineProps<{ items: BreadcrumbItem[] }>()
 </script>
 
 <template>
-  <UBreadcrumb :items="items" />
+  <UBreadcrumb :items="items" :ui="{ link: 'text-sm', linkLabel: 'truncate max-w-56' }" />
 </template>

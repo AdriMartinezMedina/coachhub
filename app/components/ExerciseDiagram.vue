@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import type { ExerciseDiagram } from '~/types/exercise'
 
-const props = defineProps<{ diagram: ExerciseDiagram; label: string }>()
+const props = defineProps<{
+  diagram: ExerciseDiagram
+  label: string
+  /** Miniatura decorativa para tarjetas (sin borde ni rol de imagen). */
+  thumb?: boolean
+}>()
 const geo = computed(() => buildDiagramGeometry(props.diagram))
 const uid = useId()
 </script>
@@ -9,10 +14,12 @@ const uid = useId()
 <template>
   <svg
     :viewBox="`0 0 ${geo.width} ${geo.height}`"
-    role="img"
-    :aria-label="label"
-    class="w-full max-w-2xl rounded-lg border border-default"
-    data-testid="exercise-diagram"
+    :role="thumb ? undefined : 'img'"
+    :aria-label="thumb ? undefined : label"
+    :aria-hidden="thumb ? 'true' : undefined"
+    :class="thumb ? 'h-full w-full' : 'w-full rounded-xl'"
+    :preserveAspectRatio="thumb ? 'xMidYMid slice' : undefined"
+    :data-testid="thumb ? undefined : 'exercise-diagram'"
   >
     <defs>
       <marker

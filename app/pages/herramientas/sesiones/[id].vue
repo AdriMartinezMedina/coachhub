@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useMediaQuery } from '@vueuse/core'
 import { usePlatformFiles } from '~/composables/platform/usePlatformFiles'
 import { useToolDocsStore } from '~/stores/toolDocs'
 import type { SessionBlock, SessionData } from '~/types/tools'
@@ -15,6 +16,8 @@ const name = ref('')
 const data = ref<SessionData>({ blocks: [], notes: '' })
 const found = ref(false)
 const showLibrary = ref(false)
+const isDesktop = useMediaQuery('(min-width: 64rem)')
+const libraryOpen = computed(() => isDesktop.value || showLibrary.value)
 const query = ref('')
 const customTitle = ref('')
 const customMinutes = ref(10)
@@ -92,6 +95,15 @@ function addCustom() {
 }
 
 const total = computed(() => totalDuration(data.value.blocks))
+/** Minuto de inicio de cada bloque (para el raíl). */
+const starts = computed(() => {
+  let acc = 0
+  return data.value.blocks.map((b) => {
+    const start = acc
+    acc += b.durationMin
+    return start
+  })
+})
 
 async function share() {
   const lines = data.value.blocks.map((b, i) =>
@@ -103,222 +115,310 @@ async function share() {
 </script>
 
 <template>
-  <EmptyState
-    v-if="!found"
-    icon="i-lucide-clipboard-x"
-    :title="t('tools.sessions.notFound')"
-    :description="t('tools.sessions.notFoundHint')"
-  >
-    <UButton to="/herramientas/sesiones" color="neutral" variant="soft">
-      {{ t('tools.sessions.title') }}
-    </UButton>
-  </EmptyState>
+  <section v-if="!found" class="mx-auto max-w-xl py-10">
+    <EmptyState
+      icon="i-lucide-clipboard-x"
+      :title="t('tools.sessions.notFound')"
+      :description="t('tools.sessions.notFoundHint')"
+      heading="h1"
+    >
+      <UButton to="/herramientas/sesiones" icon="i-lucide-arrow-left">
+        {{ t('content.backTo', { section: t('nav.sessions') }) }}
+      </UButton>
+    </EmptyState>
+  </section>
 
-  <section v-else class="space-y-4">
-    <div class="space-y-4 print:hidden">
-      <Breadcrumbs
-        :items="[
-          { label: t('nav.home'), to: '/' },
-          { label: t('nav.tools'), to: '/herramientas' },
-          { label: t('tools.sessions.title'), to: '/herramientas/sesiones' },
-          { label: name },
-        ]"
-      />
-      <UFormField :label="t('tools.sessions.name')">
-        <UInput
+  <section v-else>
+    <div class="space-y-5 print:hidden">
+      <div>
+        <Breadcrumbs
+          class="mb-4 hidden md:block"
+          :items="[
+            { label: t('nav.home'), to: '/' },
+            { label: t('nav.tools'), to: '/herramientas' },
+            { label: t('tools.sessions.title'), to: '/herramientas/sesiones' },
+            { label: name },
+          ]"
+        />
+        <NuxtLink
+          to="/herramientas/sesiones"
+          class="mb-3 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary md:hidden"
+        >
+          <UIcon name="i-lucide-chevron-left" class="size-5" />
+          {{ t('nav.backTo', { label: t('nav.sessions') }) }}
+        </NuxtLink>
+        <p class="eyebrow text-primary">{{ t('nav.areas.prepare') }} · {{ t('nav.sessions') }}</p>
+        <h1 class="sr-only">{{ name }}</h1>
+        <input
           v-model="name"
-          size="lg"
-          class="w-full"
+          :aria-label="t('tools.sessions.name')"
           maxlength="80"
+          class="-mx-2 mt-1 w-[calc(100%+1rem)] rounded-xl border border-transparent bg-transparent px-2 py-1 text-[26px] leading-tight font-bold text-highlighted hover:border-default focus:border-primary focus:outline-none md:text-3xl"
           data-testid="session-name"
-          @update:model-value="schedule"
+          @input="schedule"
         />
-      </UFormField>
-      <div class="flex flex-wrap items-center gap-2">
-        <UBadge
-          :label="t('tools.sessions.total', { n: total })"
-          size="lg"
-          data-testid="session-total"
-        />
-        <span class="text-xs text-muted">{{ t('tools.sessions.autosaved') }}</span>
-        <div class="ml-auto flex flex-wrap gap-2">
-          <UButton
-            :to="{ path: '/herramientas/cronometro', query: { sesion: id } }"
-            icon="i-lucide-timer"
-            color="neutral"
-            variant="outline"
-            :disabled="!data.blocks.length"
-          >
-            {{ t('tools.sessions.useInTimer') }}
-          </UButton>
-          <UButton
-            icon="i-lucide-share-2"
-            color="neutral"
-            variant="outline"
-            :disabled="!data.blocks.length"
-            @click="share"
-          >
-            {{ t('tools.sessions.share') }}
-          </UButton>
-          <UButton
-            icon="i-lucide-file-down"
-            :disabled="!data.blocks.length"
-            data-testid="session-print"
-            @click="files.print()"
-          >
-            {{ t('tools.sessions.print') }}
-          </UButton>
-        </div>
+        <p class="mt-1 inline-flex items-center gap-1.5 text-sm text-muted" role="status">
+          <UIcon name="i-lucide-cloud-check" class="size-4 text-primary" />
+          {{ t('tools.sessions.autosaved') }}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+        <UButton
+          :to="{ path: '/herramientas/cronometro', query: { sesion: id } }"
+          icon="i-lucide-timer"
+          :disabled="!data.blocks.length"
+          class="col-span-2 justify-center sm:col-span-1"
+        >
+          {{ t('tools.sessions.useInTimer') }}
+        </UButton>
+        <UButton
+          icon="i-lucide-share-2"
+          color="neutral"
+          variant="outline"
+          :disabled="!data.blocks.length"
+          class="justify-center"
+          @click="share"
+        >
+          {{ t('tools.sessions.share') }}
+        </UButton>
+        <UButton
+          icon="i-lucide-file-down"
+          color="neutral"
+          variant="outline"
+          :disabled="!data.blocks.length"
+          class="justify-center"
+          data-testid="session-print"
+          @click="files.print()"
+        >
+          {{ t('tools.sessions.print') }}
+        </UButton>
       </div>
       <p v-if="shareNote" role="status" class="text-sm text-muted">
         {{ t('tools.sessions.shareUnavailable') }}
       </p>
 
-      <h2 class="text-lg font-semibold">{{ t('tools.sessions.blocks') }}</h2>
-      <EmptyState
-        v-if="!data.blocks.length"
-        icon="i-lucide-list-plus"
-        :title="t('tools.sessions.noBlocks')"
-      />
-      <ol v-else class="space-y-3" data-testid="session-blocks">
-        <li
-          v-for="(b, i) in data.blocks"
-          :key="b.id"
-          class="space-y-2 rounded-lg border border-default p-3"
-        >
-          <div class="flex flex-wrap items-end gap-2">
-            <span class="w-6 pb-2 text-center font-bold text-primary">{{ i + 1 }}</span>
-            <UFormField :label="t('tools.sessions.blockTitle')" class="min-w-40 flex-1">
-              <UInput
-                :model-value="b.title"
-                class="w-full"
-                maxlength="120"
-                @update:model-value="
-                  (v: string) => setBlocks(updateBlock(data.blocks, b.id, { title: v || b.title }))
-                "
-              />
-            </UFormField>
-            <UFormField :label="t('tools.sessions.blockMinutes')">
-              <UInput
-                :model-value="b.durationMin"
-                type="number"
-                min="1"
-                max="240"
-                class="w-24"
-                :data-testid="`block-minutes-${i}`"
-                @update:model-value="
-                  (v: string | number) =>
-                    setBlocks(updateBlock(data.blocks, b.id, { durationMin: Number(v) }))
-                "
-              />
-            </UFormField>
-            <div class="flex">
-              <UButton
-                icon="i-lucide-chevron-up"
-                color="neutral"
-                variant="ghost"
-                class="size-11 justify-center"
-                :aria-label="t('tools.sessions.moveUp')"
-                :disabled="i === 0"
-                @click="setBlocks(moveBlock(data.blocks, b.id, -1))"
-              />
-              <UButton
-                icon="i-lucide-chevron-down"
-                color="neutral"
-                variant="ghost"
-                class="size-11 justify-center"
-                :aria-label="t('tools.sessions.moveDown')"
-                :disabled="i === data.blocks.length - 1"
-                @click="setBlocks(moveBlock(data.blocks, b.id, 1))"
-              />
-              <UButton
-                icon="i-lucide-trash-2"
-                color="error"
-                variant="ghost"
-                class="size-11 justify-center"
-                :aria-label="`${t('tools.sessions.remove')}: ${b.title}`"
-                @click="setBlocks(removeBlock(data.blocks, b.id))"
-              />
-            </div>
-          </div>
-          <UInput
-            :model-value="b.notes"
-            :placeholder="t('tools.sessions.blockNotes')"
-            :aria-label="t('tools.sessions.blockNotes')"
-            class="w-full"
-            maxlength="500"
-            @update:model-value="
-              (v: string) => setBlocks(updateBlock(data.blocks, b.id, { notes: v }))
-            "
-          />
-          <NuxtLink
-            v-if="b.path"
-            :to="contentPathToRoute(b.path)"
-            class="inline-flex min-h-11 items-center text-sm text-primary"
-          >
-            {{ t('tools.sessions.openExercise') }}
-          </NuxtLink>
-        </li>
-      </ol>
-
-      <UButton
-        :icon="showLibrary ? 'i-lucide-chevron-up' : 'i-lucide-library'"
-        color="neutral"
-        variant="soft"
-        data-testid="library-toggle"
-        @click="showLibrary = !showLibrary"
-      >
-        {{ showLibrary ? t('tools.sessions.hideLibrary') : t('tools.sessions.addFromLibrary') }}
-      </UButton>
-      <div v-if="showLibrary" class="space-y-2 rounded-lg border border-default p-3">
-        <UInput
-          v-model="query"
-          icon="i-lucide-search"
-          :placeholder="t('tools.sessions.searchExercise')"
-          :aria-label="t('tools.sessions.searchExercise')"
-          class="w-full"
-        />
-        <p v-if="!library.length" class="text-sm text-muted">{{ t('tools.sessions.noResults') }}</p>
-        <ul class="max-h-80 space-y-1 overflow-y-auto">
-          <li v-for="e in library" :key="e.path" class="flex items-center gap-2">
-            <span class="flex-1 text-sm">{{ e.title }}</span>
-            <UBadge
-              :label="t('tools.sessions.minutes', { n: e.durationMin })"
-              color="neutral"
-              variant="subtle"
-            />
-            <UButton
-              icon="i-lucide-plus"
-              size="sm"
-              class="min-h-11"
-              :aria-label="`${t('tools.sessions.add')}: ${e.title}`"
-              :data-testid="`add-${e.path.split('/').pop()}`"
-              @click="addExercise(e)"
-            />
-          </li>
-        </ul>
+      <div class="card space-y-3 p-4 md:p-5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-bold">{{ t('tools.sessions.duration') }}</h2>
+          <p class="font-mono text-lg font-bold text-highlighted" data-testid="session-total">
+            {{ t('tools.sessions.total', { n: total }) }}
+          </p>
+        </div>
+        <SessionTimeline v-if="data.blocks.length" :blocks="data.blocks" size="lg" />
+        <p v-else class="text-sm text-muted">{{ t('tools.sessions.noBlocks') }}</p>
       </div>
 
-      <form class="flex flex-wrap items-end gap-2" @submit.prevent="addCustom">
-        <UFormField :label="t('tools.sessions.customTitle')" class="min-w-40 flex-1">
-          <UInput v-model="customTitle" class="w-full" maxlength="120" data-testid="custom-title" />
-        </UFormField>
-        <UFormField :label="t('tools.sessions.blockMinutes')">
-          <UInput v-model.number="customMinutes" type="number" min="1" max="240" class="w-24" />
-        </UFormField>
-        <UButton type="submit" icon="i-lucide-plus" :disabled="!customTitle.trim()">
-          {{ t('tools.sessions.addCustom') }}
-        </UButton>
-      </form>
+      <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px]">
+        <div class="min-w-0 space-y-3">
+          <h2 class="text-lg font-bold">{{ t('tools.sessions.blocks') }}</h2>
+          <EmptyState
+            v-if="!data.blocks.length"
+            icon="i-lucide-list-plus"
+            :title="t('tools.sessions.noBlocks')"
+          />
+          <ol v-else class="relative space-y-3" data-testid="session-blocks">
+            <li v-for="(b, i) in data.blocks" :key="b.id" class="grid grid-cols-[3rem_1fr] gap-3">
+              <div class="flex flex-col items-center pt-3">
+                <span
+                  class="font-mono text-xs font-bold text-muted"
+                  :aria-label="t('tools.sessions.startsAt', { n: starts[i] })"
+                >
+                  {{ starts[i] }}′
+                </span>
+                <span
+                  class="mt-1 grid size-8 place-items-center rounded-full bg-primary font-mono text-sm font-bold text-inverted"
+                >
+                  {{ i + 1 }}
+                </span>
+                <span
+                  v-if="i < data.blocks.length - 1"
+                  class="mt-1 w-0.5 flex-1 bg-accented"
+                  aria-hidden="true"
+                />
+              </div>
+              <div class="card space-y-3 p-3 md:p-4">
+                <div class="flex flex-wrap items-end gap-2">
+                  <UFormField :label="t('tools.sessions.blockTitle')" class="min-w-40 flex-1">
+                    <UInput
+                      :model-value="b.title"
+                      class="w-full"
+                      maxlength="120"
+                      @update:model-value="
+                        (v: string) =>
+                          setBlocks(updateBlock(data.blocks, b.id, { title: v || b.title }))
+                      "
+                    />
+                  </UFormField>
+                  <UFormField :label="t('tools.sessions.blockMinutes')">
+                    <UInput
+                      :model-value="b.durationMin"
+                      type="number"
+                      min="1"
+                      max="240"
+                      class="w-24"
+                      :ui="{ base: 'font-mono text-center' }"
+                      :data-testid="`block-minutes-${i}`"
+                      @update:model-value="
+                        (v: string | number) =>
+                          setBlocks(updateBlock(data.blocks, b.id, { durationMin: Number(v) }))
+                      "
+                    />
+                  </UFormField>
+                </div>
+                <UInput
+                  :model-value="b.notes"
+                  :placeholder="t('tools.sessions.blockNotes')"
+                  :aria-label="t('tools.sessions.blockNotes')"
+                  class="w-full"
+                  variant="soft"
+                  maxlength="500"
+                  @update:model-value="
+                    (v: string) => setBlocks(updateBlock(data.blocks, b.id, { notes: v }))
+                  "
+                />
+                <div class="flex flex-wrap items-center gap-1">
+                  <NuxtLink
+                    v-if="b.path"
+                    :to="contentPathToRoute(b.path)"
+                    class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary"
+                  >
+                    <UIcon name="i-lucide-external-link" class="size-4" />
+                    {{ t('tools.sessions.openExercise') }}
+                  </NuxtLink>
+                  <div class="ml-auto flex">
+                    <UButton
+                      icon="i-lucide-chevron-up"
+                      color="neutral"
+                      variant="ghost"
+                      class="size-11 justify-center"
+                      :aria-label="t('tools.sessions.moveUp')"
+                      :disabled="i === 0"
+                      @click="setBlocks(moveBlock(data.blocks, b.id, -1))"
+                    />
+                    <UButton
+                      icon="i-lucide-chevron-down"
+                      color="neutral"
+                      variant="ghost"
+                      class="size-11 justify-center"
+                      :aria-label="t('tools.sessions.moveDown')"
+                      :disabled="i === data.blocks.length - 1"
+                      @click="setBlocks(moveBlock(data.blocks, b.id, 1))"
+                    />
+                    <UButton
+                      icon="i-lucide-trash-2"
+                      color="error"
+                      variant="ghost"
+                      class="size-11 justify-center"
+                      :aria-label="`${t('tools.sessions.remove')}: ${b.title}`"
+                      @click="setBlocks(removeBlock(data.blocks, b.id))"
+                    />
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
 
-      <UFormField :label="t('tools.sessions.sessionNotes')">
-        <UTextarea
-          v-model="data.notes"
-          class="w-full"
-          maxlength="1000"
-          @update:model-value="schedule"
-        />
-      </UFormField>
+        <aside class="space-y-4">
+          <div class="card p-4 md:p-5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold">{{ t('tools.sessions.library') }}</h2>
+              <UButton
+                v-if="!isDesktop"
+                :icon="showLibrary ? 'i-lucide-chevron-up' : 'i-lucide-plus'"
+                color="neutral"
+                variant="soft"
+                data-testid="library-toggle"
+                @click="showLibrary = !showLibrary"
+              >
+                {{
+                  showLibrary ? t('tools.sessions.hideLibrary') : t('tools.sessions.addFromLibrary')
+                }}
+              </UButton>
+            </div>
+            <div v-if="libraryOpen" class="mt-3 space-y-2">
+              <UInput
+                v-model="query"
+                icon="i-lucide-search"
+                :placeholder="t('tools.sessions.searchExercise')"
+                :aria-label="t('tools.sessions.searchExercise')"
+                class="w-full"
+              />
+              <p v-if="!library.length" class="text-sm text-muted">
+                {{ t('tools.sessions.noResults') }}
+              </p>
+              <ul class="-mx-1 max-h-96 divide-y divide-default overflow-y-auto">
+                <li
+                  v-for="e in library"
+                  :key="e.path"
+                  class="flex min-h-14 items-center gap-2 px-1"
+                >
+                  <span class="min-w-0 flex-1 text-sm leading-snug font-medium text-highlighted">{{
+                    e.title
+                  }}</span>
+                  <span class="font-mono text-xs text-muted">{{ e.durationMin }}′</span>
+                  <UButton
+                    icon="i-lucide-plus"
+                    color="primary"
+                    variant="soft"
+                    class="size-11 justify-center"
+                    :aria-label="`${t('tools.sessions.add')}: ${e.title}`"
+                    :data-testid="`add-${e.path.split('/').pop()}`"
+                    @click="addExercise(e)"
+                  />
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <form class="card space-y-3 p-4 md:p-5" @submit.prevent="addCustom">
+            <h2 class="text-base font-bold">{{ t('tools.sessions.addCustom') }}</h2>
+            <div class="flex items-end gap-2">
+              <UFormField :label="t('tools.sessions.customTitle')" class="min-w-0 flex-1">
+                <UInput
+                  v-model="customTitle"
+                  class="w-full"
+                  maxlength="120"
+                  data-testid="custom-title"
+                />
+              </UFormField>
+              <UFormField :label="t('tools.sessions.blockMinutes')">
+                <UInput
+                  v-model.number="customMinutes"
+                  type="number"
+                  min="1"
+                  max="240"
+                  class="w-20"
+                  :ui="{ base: 'font-mono text-center' }"
+                />
+              </UFormField>
+            </div>
+            <UButton
+              type="submit"
+              icon="i-lucide-plus"
+              color="neutral"
+              variant="outline"
+              block
+              :disabled="!customTitle.trim()"
+            >
+              {{ t('tools.sessions.addCustom') }}
+            </UButton>
+          </form>
+
+          <div class="card p-4 md:p-5">
+            <UFormField :label="t('tools.sessions.sessionNotes')">
+              <UTextarea
+                v-model="data.notes"
+                class="w-full"
+                :rows="4"
+                maxlength="1000"
+                @update:model-value="schedule"
+              />
+            </UFormField>
+          </div>
+        </aside>
+      </div>
     </div>
 
     <article class="hidden space-y-3 print:block" data-testid="session-print-view">

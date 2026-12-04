@@ -20,7 +20,20 @@
     "glossary": "Glossary",
     "tools": "Tools",
     "myZone": "My zone",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "areas": {
+      "know": "Learn",
+      "prepare": "Prepare",
+      "manage": "Manage",
+      "zone": "My zone"
+    },
+    "board": "Tactics board",
+    "sessions": "Sessions",
+    "timer": "Timer",
+    "team": "My team",
+    "allSections": "All sections",
+    "moreHint": "Learn, prepare and manage your team.",
+    "backTo": "Back to {label}"
   },
   "sections": {
     "methodologies": "Training methods and methodologies.",
@@ -43,7 +56,32 @@
     "subtitle": "Everything you need to prepare and lead your team.",
     "recommended": "Recommended for you",
     "recommendedAll": "Pick your age group in Settings to refine suggestions.",
-    "recommendedFor": "Picked for the {age} age group."
+    "recommendedFor": "Picked for the {age} age group.",
+    "live": "LIVE",
+    "quick": {
+      "newSession": "New session",
+      "board": "Board",
+      "timer": "Timer",
+      "team": "My team"
+    },
+    "areas": {
+      "know": "Learn the game and how to teach it",
+      "prepare": "Design your training",
+      "manage": "Your team"
+    },
+    "field": "On the pitch",
+    "explore": "Explore",
+    "liveMatch": "Match against {rival}",
+    "backToMatch": "Back to the match",
+    "change": "Change",
+    "changeCategory": "Change age group",
+    "quickHint": {
+      "newSession": "Training plan",
+      "board": "Draw a play",
+      "timer": "Work and rest",
+      "team": "Squad and matches",
+      "players": "{n} players"
+    }
   },
   "search": {
     "placeholder": "Search drills, tactics, guides…",
@@ -51,14 +89,32 @@
     "title": "Search",
     "resultsFor": "Results for “{term}”",
     "typeSomething": "Type something to search",
-    "noResults": "No results"
+    "noResults": "No results",
+    "summary": "{n} results in {s} sections",
+    "searching": "Searching…",
+    "hint": "Search exercises, tactics, guides and the glossary. Works offline.",
+    "clear": "Clear search",
+    "jumpTo": "Jump to section",
+    "seeAllIn": "See in {section}",
+    "seeMore": "See all {n} in {section}",
+    "seeLess": "See less"
   },
   "content": {
     "empty": "No matching content",
     "emptyHint": "Try other filters or search terms.",
     "related": "Related content",
     "updated": "Updated",
-    "notFound": "Content not found"
+    "notFound": "Content not found",
+    "count": "No content | 1 item | {n} items",
+    "sheet": "Overview",
+    "readingTime": "{n} min read",
+    "tags": "Tags",
+    "onThisPage": "On this page",
+    "backTo": "Back to {section}",
+    "loading": "Loading content…",
+    "search": "Search",
+    "decision": "Recommended decision",
+    "notFoundHint": "The link may be wrong or the content may have moved."
   },
   "exercises": {
     "category": {
@@ -78,7 +134,6 @@
     "categoryLabel": "Exercise type",
     "intensityLabel": "Intensity",
     "playersLabel": "Players",
-    "playersPlaceholder": "No. of players",
     "durationLabel": "Duration",
     "allCategories": "All types",
     "allIntensities": "Any intensity",
@@ -92,13 +147,27 @@
     "material": "Equipment",
     "diagram": "Diagram",
     "diagramLabel": "Diagram of exercise {title}",
-    "legend": "Blue: team · Red: opponents · Yellow: neutral · Green: goalkeeper. Dashed arrow: pass · dotted: run · solid: dribble · thick: shot.",
     "video": "Video",
     "videoPlay": "Play video",
     "videoPrivacy": "Loads from YouTube without cookies when you press play.",
     "videoTitle": "Video: {title}",
     "rate": "Your rating",
-    "stars": "{n} out of 5 stars"
+    "stars": "{n} out of 5 stars",
+    "fewerPlayers": "One player fewer",
+    "morePlayers": "One more player",
+    "anyPlayers": "Any",
+    "nPlayers": "{n} players",
+    "legendLabel": "Diagram legend",
+    "legendItems": {
+      "player": "Your team",
+      "opponent": "Opponent",
+      "neutral": "Floater",
+      "gk": "Goalkeeper",
+      "pass": "Pass",
+      "run": "Run",
+      "dribble": "Dribble",
+      "shot": "Shot"
+    }
   },
   "zone": {
     "favorites": "Favorites",
@@ -125,7 +194,7 @@
     "removeFromCollection": "Remove from collection",
     "itemCount": "{n} items",
     "hello": "Hi, {name}",
-    "localModeTitle": "Data stored on this device",
+    "localModeTitle": "Local mode: your data is stored on this device",
     "localModeText": "Cloud accounts are not configured in this environment. Your favorites, collections and settings are saved locally.",
     "signInTitle": "Sign in to sync",
     "signInText": "Your favorites and collections are stored on this device and synced when you sign in.",
@@ -150,7 +219,39 @@
     },
     "ageGroup": "Age group you coach",
     "ageGroupHelp": "Used to recommend content.",
-    "noPreference": "No preference"
+    "noPreference": "No preference",
+    "subtitle": "Your favourites, collections and settings, always at hand.",
+    "favoritesHint": "Saved exercises and guides",
+    "totalItems": "{n} items in total",
+    "localSaved": "Saved",
+    "recentFavorites": "Latest favourites",
+    "yourCollections": "Your collections",
+    "seeAll": "See all",
+    "seeAllN": "See all {n}",
+    "favoritesCount": "{n} saved items. Tap the heart to remove them.",
+    "exploreExercises": "Explore exercises",
+    "removeFavorite": "Remove from favourites: {title}",
+    "newCollection": "New collection",
+    "newCollectionPlaceholder": "E.g. U11 · First term",
+    "noCollectionsCreateHint": "Type a name above to create the first one.",
+    "andMore": "and {n} more",
+    "notFoundHint": "You may have deleted it or the link is wrong.",
+    "remove": "Remove",
+    "removeFromCollectionNamed": "Remove “{title}” from the collection",
+    "toCollection": "To collection",
+    "confirmDelete": {
+      "title": "Delete “{name}”?",
+      "text": "Only the collection is deleted: its {n} exercises and guides stay in CoachHub.",
+      "action": "Delete collection"
+    },
+    "groups": {
+      "profile": "Profile",
+      "appearance": "Appearance",
+      "training": "Training",
+      "privacy": "Privacy"
+    },
+    "nameHelp": "This is how we greet you on Home and My zone.",
+    "themeHint": "Light is easier to read in full sun."
   },
   "tools": {
     "back": "Tools",
@@ -162,7 +263,18 @@
       "timer": "Timer",
       "timerDesc": "Intervals and session blocks with sound and vibration alerts.",
       "team": "Squad and match",
-      "teamDesc": "Squad, attendance, call-ups and match mode with a post-match report."
+      "teamDesc": "Squad, attendance, call-ups and match mode with a post-match report.",
+      "resume": "Pick up where you left off",
+      "all": "All tools",
+      "lastSession": "Last session",
+      "lastBoard": "Last board",
+      "nextMatch": "Next match",
+      "liveMatch": "Match in play",
+      "edited": "Edited {date}",
+      "boardsN": "No saved boards | 1 saved board | {n} saved boards",
+      "sessionsN": "No sessions | 1 session | {n} sessions",
+      "playersN": "No players | 1 player | {n} players",
+      "timerStat": "Intervals or session blocks"
     },
     "board": {
       "title": "Tactics board",
@@ -211,7 +323,14 @@
       "mySaved": "My boards",
       "empty": "You haven't saved any boards yet",
       "open": "Open",
-      "delete": "Delete board"
+      "delete": "Delete board",
+      "group": {
+        "pieces": "Pieces",
+        "strokes": "Strokes",
+        "zone": "Zone and erase"
+      },
+      "export": "Export",
+      "unsaved": "Not saved"
     },
     "sessions": {
       "title": "Session builder",
@@ -247,14 +366,28 @@
       "notFound": "Session not found",
       "notFoundHint": "It may have been deleted.",
       "delete": "Delete session",
-      "autosaved": "Changes are saved automatically"
+      "autosaved": "Changes are saved automatically",
+      "newPlaceholder": "E.g. Tuesday · Counter-pressing",
+      "blocksN": "No blocks | 1 block | {n} blocks",
+      "timelineLabel": "{n} blocks, {total} minutes in total",
+      "tone": {
+        "low": "Low intensity",
+        "medium": "Medium",
+        "high": "High",
+        "custom": "Custom block"
+      },
+      "library": "Exercise library",
+      "duration": "Duration",
+      "startsAt": "Starts at minute {n}",
+      "saved": "Saved on this device",
+      "minuteShort": "min {n}"
     },
     "timer": {
       "title": "Session timer",
       "modeIntervals": "Intervals",
       "modeSession": "Saved session",
-      "work": "Work (s)",
-      "rest": "Rest (s)",
+      "work": "Work",
+      "rest": "Rest",
       "rounds": "Rounds",
       "workLabel": "Work",
       "restLabel": "Rest",
@@ -271,7 +404,12 @@
       "noSessions": "You don't have saved sessions yet",
       "noSessionsHint": "Create one in the session builder.",
       "segmentCount": "Segment {i} of {n}",
-      "totalTime": "Total time: {time}"
+      "totalTime": "Total time: {time}",
+      "modeLabel": "Timer mode",
+      "running": "Running",
+      "intervals": "Intervals",
+      "seconds": "seconds",
+      "alerts": "Alerts"
     },
     "team": {
       "title": "Team and match",
@@ -397,7 +535,57 @@
       "shareScore": "{team} {gf}-{ga} {rival}",
       "nobody": "—",
       "none": "None",
-      "subLine": "Off {out} · on {in}"
+      "subLine": "Off {out} · on {in}",
+      "description": "Your squad, training attendance and matches, all in one place.",
+      "positionsPlural": {
+        "gk": "Goalkeepers",
+        "def": "Defenders",
+        "mid": "Midfielders",
+        "fwd": "Forwards"
+      },
+      "newTraining": "New training",
+      "newMatch": "New match",
+      "notTaken": "Attendance not taken",
+      "markedOf": "{n} of {total} marked",
+      "savedLocal": "Saved on this device",
+      "takeAttendance": "Take attendance",
+      "summary": "Summary",
+      "notCalled": "Not called up",
+      "substitute": "Substitute",
+      "benchList": "Bench: {names}",
+      "startersFull": "You already have 11 starters. Remove one to pick another.",
+      "logEvent": "Log event",
+      "logHint": "Tap the type, then the player · minute {m}′",
+      "who": {
+        "goal": "Who scored?",
+        "yellow": "Who to?",
+        "red": "Who to?",
+        "injury": "Who is injured?",
+        "subOut": "Who comes off?",
+        "subIn": "Who comes on? · off: {name}"
+      },
+      "undo": "Undo",
+      "minuteDown": "One minute less",
+      "minuteUp": "One minute more",
+      "liveBadge": "Live",
+      "pausedBadge": "Paused",
+      "finalBadge": "Final",
+      "eventsN": "No events | 1 event | {n} events",
+      "goalsFor": "Goals for",
+      "goalsAgainst": "Goals against",
+      "logged": "{type} · {player} · {min}′",
+      "close": "Close",
+      "noteHint": "Write the note",
+      "statusLabel": "{name}'s status",
+      "backToList": "Back to {list}",
+      "venue": "Venue",
+      "statusPlural": {
+        "present": "Present",
+        "excused": "Excused",
+        "absent": "Absent",
+        "none": "Unmarked"
+      },
+      "us": "My team"
     }
   },
   "filters": {
@@ -406,7 +594,14 @@
     "level": "Level",
     "age": "Age group",
     "allLevels": "All levels",
-    "allAges": "All age groups"
+    "allAges": "All age groups",
+    "clear": "Clear filters",
+    "all": "All",
+    "title": "Filters",
+    "clearN": "Clear filters ({n})",
+    "showResults": "Show results | Show 1 result | Show {n} results",
+    "yourAge": "{age} · your age group",
+    "remove": "Remove filter {label}"
   },
   "level": {
     "basic": "Basic",
@@ -424,10 +619,30 @@
   },
   "settings": {
     "language": "Language",
-    "theme": "Toggle theme"
+    "theme": "Toggle theme",
+    "switchLanguage": "Change language: Español"
   },
   "placeholder": {
-    "soon": "This section will be available in upcoming phases."
+    "badge": "Coming soon",
+    "title": "We are preparing {section}",
+    "text": "This section will arrive in a future release. Meanwhile, this is already available and may help:",
+    "backHome": "Back to home",
+    "available": "Already available",
+    "others": "Other Know sections",
+    "links": {
+      "goalkeeperExercises": "Goalkeeper exercises",
+      "physicalExercises": "Fitness exercises",
+      "glossary": "Glossary",
+      "board": "Tactical board",
+      "timer": "Timer",
+      "methodologies": "Methodologies",
+      "sessions": "Sessions",
+      "exercises": "Exercises",
+      "teaching": "Teaching",
+      "matchSituations": "Match situations",
+      "tactics": "Tactics",
+      "team": "Team matches"
+    }
   },
   "offline": {
     "badge": "Offline",
@@ -445,5 +660,28 @@
     "body": "If enabled, we record which screens and features are used, with no free text or personal data. You can turn it off anytime and pending data is deleted.",
     "accept": "Accept",
     "decline": "No thanks"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "retry": "Retry",
+    "done": "Done",
+    "decrease": "Decrease {label}",
+    "increase": "Increase {label}"
+  },
+  "tactics": {
+    "tabs": {
+      "label": "Type of tactical content",
+      "all": "All",
+      "system": "Systems",
+      "phase": "Phases",
+      "principle": "Principles"
+    }
+  },
+  "glossary": {
+    "index": "Alphabetical index"
+  },
+  "situations": {
+    "placeholder": "What is happening? E.g. injury, referee…",
+    "offlineTip": "These guides work offline: open them once with signal and keep them at hand on the bench."
   }
 }

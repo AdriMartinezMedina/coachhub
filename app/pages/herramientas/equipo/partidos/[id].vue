@@ -55,6 +55,31 @@ onBeforeUnmount(() => {
   }
 })
 
+const { locale } = useI18n()
+const dateLabel = computed(() =>
+  data.value.date
+    ? new Date(`${data.value.date}T12:00:00`).toLocaleDateString(locale.value, {
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+      })
+    : '',
+)
+const crumbs = computed(() => [
+  { label: t('nav.home'), to: '/' },
+  { label: t('nav.tools'), to: '/herramientas' },
+  { label: t('tools.team.title'), to: '/herramientas/equipo' },
+  { label: t('tools.team.matches'), to: '/herramientas/equipo/partidos' },
+  { label: t('tools.team.vs', { rival: data.value.rival }) },
+])
+function onTabKey(e: KeyboardEvent, i: number) {
+  const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
+  if (!step) return
+  const next = tabs.value[(i + step + tabs.value.length) % tabs.value.length]!
+  tab.value = next.key
+  document.getElementById(`match-tab-${next.key}`)?.focus()
+}
+
 const tabs = computed(() =>
   (['callup', 'live', 'report'] as const).map((key) => ({
     key,
@@ -64,55 +89,79 @@ const tabs = computed(() =>
 </script>
 
 <template>
-  <EmptyState v-if="!found" icon="i-lucide-trophy" :title="t('tools.team.matchNotFound')">
-    <UButton to="/herramientas/equipo/partidos" color="neutral" variant="soft">
-      {{ t('tools.team.matches') }}
-    </UButton>
-  </EmptyState>
+  <section v-if="!found" class="mx-auto max-w-xl py-10">
+    <EmptyState icon="i-lucide-trophy" :title="t('tools.team.matchNotFound')" heading="h1">
+      <UButton to="/herramientas/equipo/partidos" icon="i-lucide-arrow-left">
+        {{ t('tools.team.backToList', { list: t('tools.team.matches') }) }}
+      </UButton>
+    </EmptyState>
+  </section>
 
-  <section v-else class="space-y-4">
-    <div class="space-y-4 print:hidden">
-      <Breadcrumbs
-        :items="[
-          { label: t('nav.home'), to: '/' },
-          { label: t('nav.tools'), to: '/herramientas' },
-          { label: t('tools.team.title'), to: '/herramientas/equipo' },
-          { label: t('tools.team.matches'), to: '/herramientas/equipo/partidos' },
-          { label: t('tools.team.vs', { rival: data.rival }) },
-        ]"
-      />
-      <TeamNav />
-      <div class="flex flex-wrap items-center gap-3">
-        <h1 class="text-2xl font-bold">{{ t('tools.team.vs', { rival: data.rival }) }}</h1>
-        <UBadge
-          :label="t(`tools.team.matchStatus.${data.status}`)"
-          color="neutral"
-          variant="subtle"
-        />
-        <span class="text-sm text-muted">{{ data.date }}</span>
-      </div>
-      <div class="flex flex-wrap gap-2" role="tablist">
-        <UButton
-          v-for="item in tabs"
+  <section v-else>
+    <div class="print:hidden">
+      <PageHeader
+        :title="t('tools.team.vs', { rival: data.rival })"
+        icon="i-lucide-trophy"
+        area="manage"
+        :breadcrumbs="crumbs"
+      >
+        <div class="flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span
+            v-if="data.status === 'live'"
+            class="eyebrow inline-flex items-center gap-1.5 rounded-full bg-[var(--color-bib)] px-2.5 py-1 text-[var(--color-on-bib)]"
+          >
+            <span class="size-1.5 animate-pulse rounded-full bg-current" />
+            {{ t('tools.team.matchStatus.live') }}
+          </span>
+          <span
+            v-else
+            class="rounded-full bg-elevated px-2.5 py-1 text-xs font-semibold text-toned"
+          >
+            {{ t(`tools.team.matchStatus.${data.status}`) }}
+          </span>
+          <span class="inline-flex items-center gap-1"
+            ><UIcon name="i-lucide-calendar" class="size-4" />{{ dateLabel }}</span
+          >
+          <span class="inline-flex items-center gap-1">
+            <UIcon name="i-lucide-map-pin" class="size-4" />
+            {{ t(`tools.team.homeAway.${data.home ? 'home' : 'away'}`) }}
+          </span>
+        </div>
+      </PageHeader>
+      <div
+        class="mb-6 grid grid-cols-3 gap-1 rounded-xl bg-elevated p-1 sm:inline-grid"
+        role="tablist"
+        :aria-label="t('tools.team.title')"
+      >
+        <button
+          v-for="(item, i) in tabs"
+          :id="`match-tab-${item.key}`"
           :key="item.key"
+          type="button"
           role="tab"
           :aria-selected="tab === item.key"
-          :color="tab === item.key ? 'primary' : 'neutral'"
-          :variant="tab === item.key ? 'solid' : 'soft'"
+          :tabindex="tab === item.key ? 0 : -1"
+          class="flex min-h-11 items-center justify-center rounded-lg px-3 text-sm font-semibold transition sm:px-6"
+          :class="
+            tab === item.key
+              ? 'bg-default text-highlighted shadow-card ring-1 ring-default'
+              : 'text-muted hover:text-highlighted'
+          "
           :data-testid="`match-tab-${item.key}`"
           @click="tab = item.key"
+          @keydown="onTabKey($event, i)"
         >
           {{ item.label }}
-        </UButton>
+        </button>
       </div>
     </div>
 
     <EmptyState v-if="!players.length" icon="i-lucide-users" :title="t('tools.team.needSquad')">
-      <UButton to="/herramientas/equipo" color="neutral" variant="soft">
-        {{ t('tools.team.goSquad') }}
-      </UButton>
+      <UButton to="/herramientas/equipo" icon="i-lucide-users">{{
+        t('tools.team.goSquad')
+      }}</UButton>
     </EmptyState>
-    <template v-else>
+    <div v-else role="tabpanel" :aria-labelledby="`match-tab-${tab}`">
       <MatchCallup
         v-if="tab === 'callup'"
         class="print:hidden"
@@ -128,6 +177,6 @@ const tabs = computed(() =>
         @update:model-value="update"
       />
       <MatchReport v-else :model-value="data" :players="players" @update:model-value="update" />
-    </template>
+    </div>
   </section>
 </template>

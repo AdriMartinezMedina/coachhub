@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { ExerciseEntry, ExerciseFilters } from '~/types/exercise'
 
-const props = defineProps<{ entries: ExerciseEntry[] }>()
+/** Campos de filtro apilados: se usan en el lateral (lg) y en la hoja de filtros (móvil). */
+const props = defineProps<{ entries: ExerciseEntry[]; showSearch?: boolean }>()
 const filters = defineModel<ExerciseFilters>({ required: true })
 const { t } = useI18n()
 
@@ -21,11 +22,13 @@ const levels = computed(() =>
   withAll(t('filters.allLevels'), ['basic', 'intermediate', 'advanced'], (v) => t(`level.${v}`)),
 )
 const intensities = computed(() =>
-  withAll(t('exercises.allIntensities'), exerciseIntensities, (v) => t(`exercises.intensity.${v}`)),
+  withAll(t('filters.all'), exerciseIntensities, (v) => t(`exercises.intensity.${v}`)),
 )
 const ages = computed(() =>
-  withAll(t('filters.allAges'), [...new Set(props.entries.flatMap((e) => e.ageGroups))], (v) =>
-    t(`ages.${v}`),
+  withAll(
+    t('filters.allAges'),
+    sortAges([...new Set(props.entries.flatMap((e) => e.ageGroups))]),
+    (v) => t(`ages.${v}`),
   ),
 )
 const durations = computed(() => [
@@ -37,67 +40,126 @@ const players = computed({
   get: () => (filters.value.players ? String(filters.value.players) : ''),
   set: (v: string) => set('players', Number(v) > 0 ? Math.floor(Number(v)) : null),
 })
-const duration = computed({
-  get: () => (filters.value.maxDuration ? String(filters.value.maxDuration) : 'all'),
-  set: (v: string) => set('maxDuration', v === 'all' ? null : Number(v)),
-})
-const active = computed(() => activeFilterCount(filters.value))
+const step = (d: number) => set('players', Math.max(0, (filters.value.players ?? 0) + d) || null)
+const duration = computed(() =>
+  filters.value.maxDuration ? String(filters.value.maxDuration) : 'all',
+)
+const chip = (active: boolean) =>
+  active
+    ? 'border-primary bg-primary-soft text-primary'
+    : 'border-default bg-default text-toned hover:border-accented'
 </script>
 
 <template>
-  <div class="space-y-2" role="group" :aria-label="t('filters.label')">
-    <div class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="space-y-5" role="group" :aria-label="t('filters.label')">
+    <UFormField v-if="showSearch" :label="t('content.search')">
       <UInput
         :model-value="filters.q"
-        icon="i-lucide-filter"
+        icon="i-lucide-search"
         :placeholder="t('filters.text')"
         :aria-label="t('filters.text')"
-        class="sm:col-span-2"
+        class="w-full"
         @update:model-value="set('q', String($event))"
       />
+    </UFormField>
+    <UFormField :label="t('exercises.categoryLabel')">
       <USelect
         :model-value="filters.category"
         :items="categories"
         :aria-label="t('exercises.categoryLabel')"
+        class="w-full"
         @update:model-value="set('category', String($event))"
       />
-      <USelect
-        :model-value="filters.level"
-        :items="levels"
-        :aria-label="t('filters.level')"
-        @update:model-value="set('level', String($event))"
-      />
-      <USelect
-        :model-value="filters.age"
-        :items="ages"
-        :aria-label="t('filters.age')"
-        @update:model-value="set('age', String($event))"
-      />
-      <USelect
-        :model-value="filters.intensity"
-        :items="intensities"
-        :aria-label="t('exercises.intensityLabel')"
-        @update:model-value="set('intensity', String($event))"
-      />
-      <UInput
-        v-model="players"
-        type="number"
-        min="1"
-        inputmode="numeric"
-        :placeholder="t('exercises.playersPlaceholder')"
-        :aria-label="t('exercises.playersLabel')"
-      />
-      <USelect v-model="duration" :items="durations" :aria-label="t('exercises.durationLabel')" />
+    </UFormField>
+    <div class="space-y-5">
+      <UFormField :label="t('filters.level')">
+        <USelect
+          :model-value="filters.level"
+          :items="levels"
+          :aria-label="t('filters.level')"
+          class="w-full"
+          @update:model-value="set('level', String($event))"
+        />
+      </UFormField>
+      <UFormField :label="t('filters.age')">
+        <USelect
+          :model-value="filters.age"
+          :items="ages"
+          :aria-label="t('filters.age')"
+          class="w-full"
+          @update:model-value="set('age', String($event))"
+        />
+      </UFormField>
     </div>
-    <UButton
-      v-if="active"
-      icon="i-lucide-x"
-      color="neutral"
-      variant="subtle"
-      size="sm"
-      @click="filters = defaultExerciseFilters()"
-    >
-      {{ t('exercises.clearFilters', { n: active }) }}
-    </UButton>
+    <fieldset>
+      <legend class="mb-2 text-sm font-semibold text-highlighted">
+        {{ t('exercises.intensityLabel') }}
+      </legend>
+      <div class="flex flex-wrap gap-2">
+        <button
+          v-for="i in intensities"
+          :key="i.value"
+          type="button"
+          class="min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors"
+          :class="chip(filters.intensity === i.value)"
+          :aria-pressed="filters.intensity === i.value"
+          @click="set('intensity', i.value)"
+        >
+          {{ i.label }}
+        </button>
+      </div>
+    </fieldset>
+    <div>
+      <label for="ex-players" class="mb-2 block text-sm font-semibold text-highlighted">
+        {{ t('exercises.playersLabel') }}
+      </label>
+      <div class="flex items-center gap-2">
+        <UButton
+          icon="i-lucide-minus"
+          color="neutral"
+          variant="outline"
+          class="size-11 justify-center"
+          :aria-label="t('exercises.fewerPlayers')"
+          :disabled="!filters.players"
+          @click="step(-1)"
+        />
+        <UInput
+          id="ex-players"
+          v-model="players"
+          type="number"
+          min="1"
+          inputmode="numeric"
+          :placeholder="t('exercises.anyPlayers')"
+          class="flex-1"
+          :ui="{ base: 'text-center font-mono' }"
+        />
+        <UButton
+          icon="i-lucide-plus"
+          color="neutral"
+          variant="outline"
+          class="size-11 justify-center"
+          :aria-label="t('exercises.morePlayers')"
+          @click="step(1)"
+        />
+      </div>
+    </div>
+    <fieldset>
+      <legend class="mb-2 text-sm font-semibold text-highlighted">
+        {{ t('exercises.durationLabel') }}
+      </legend>
+      <div class="flex flex-wrap gap-2">
+        <button
+          v-for="d in durations"
+          :key="d.value"
+          type="button"
+          class="min-h-11 rounded-full border px-4 text-sm font-semibold transition-colors"
+          :class="chip(duration === d.value)"
+          :aria-pressed="duration === d.value"
+          @click="set('maxDuration', d.value === 'all' ? null : Number(d.value))"
+        >
+          {{ d.label }}
+        </button>
+      </div>
+    </fieldset>
   </div>
 </template>
