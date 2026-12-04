@@ -6,6 +6,7 @@ const { t } = useI18n()
 const store = useUserDataStore()
 const name = ref(store.settings.displayName)
 const saved = ref(false)
+let hideTimer: ReturnType<typeof setTimeout> | undefined
 useSeoMeta({ title: () => `${t('zone.settings')} · ${t('app.name')}` })
 
 watch(
@@ -14,11 +15,17 @@ watch(
 )
 
 const locales = [
-  { label: 'Español', value: 'es' },
-  { label: 'English', value: 'en' },
+  { label: 'Español', value: 'es' as const },
+  { label: 'English', value: 'en' as const },
 ]
 const themes = computed(() =>
-  (['system', 'light', 'dark'] as const).map((v) => ({ label: t(`zone.theme.${v}`), value: v })),
+  (
+    [
+      ['system', 'i-lucide-monitor'],
+      ['light', 'i-lucide-sun'],
+      ['dark', 'i-lucide-moon'],
+    ] as const
+  ).map(([v, icon]) => ({ label: t(`zone.theme.${v}`), value: v, icon })),
 )
 const ageOptions = computed(() => [
   { label: t('zone.noPreference'), value: 'all' },
@@ -31,54 +38,87 @@ const ageOptions = computed(() => [
 async function update(patch: Partial<UserSettings>) {
   await store.saveSettings(patch)
   saved.value = true
+  clearTimeout(hideTimer)
+  hideTimer = setTimeout(() => (saved.value = false), 3000)
 }
+onBeforeUnmount(() => clearTimeout(hideTimer))
+
+const locale = computed({
+  get: () => store.settings.locale,
+  set: (v: UserSettings['locale']) => void update({ locale: v }),
+})
+const theme = computed({
+  get: () => store.settings.theme,
+  set: (v: UserSettings['theme']) => void update({ theme: v }),
+})
 </script>
 
 <template>
-  <section class="space-y-4">
-    <Breadcrumbs
-      :items="[
+  <section class="max-w-3xl">
+    <PageHeader
+      :title="t('zone.settings')"
+      icon="i-lucide-settings"
+      :breadcrumbs="[
         { label: t('nav.home'), to: '/' },
         { label: t('nav.myZone'), to: '/mi-zona' },
         { label: t('zone.settings') },
       ]"
     />
-    <h1 class="text-2xl font-bold">{{ t('zone.settings') }}</h1>
-    <UCard>
-      <div class="space-y-4">
-        <UFormField :label="t('zone.displayName')">
-          <form class="flex gap-2" @submit.prevent="update({ displayName: name.trim() })">
+    <div class="space-y-4">
+      <SettingsGroup icon="i-lucide-user-round" :title="t('zone.groups.profile')">
+        <UFormField :label="t('zone.displayName')" :help="t('zone.nameHelp')">
+          <form
+            class="flex flex-col gap-2 sm:flex-row md:max-w-[520px]"
+            @submit.prevent="update({ displayName: name.trim() })"
+          >
             <UInput v-model="name" class="flex-1" maxlength="60" data-testid="display-name" />
-            <UButton type="submit" icon="i-lucide-check">{{ t('zone.save') }}</UButton>
+            <UButton type="submit" icon="i-lucide-check" class="justify-center">
+              {{ t('zone.save') }}
+            </UButton>
           </form>
         </UFormField>
+      </SettingsGroup>
+
+      <SettingsGroup icon="i-lucide-palette" :title="t('zone.groups.appearance')">
         <UFormField :label="t('settings.language')">
-          <USelect
-            :model-value="store.settings.locale"
+          <SegmentedControl
+            v-model="locale"
             :items="locales"
-            class="w-full sm:w-64"
-            @update:model-value="(v: string) => update({ locale: v as UserSettings['locale'] })"
+            :label="t('settings.language')"
+            class="md:max-w-[420px]"
           />
         </UFormField>
-        <UFormField :label="t('zone.themeLabel')">
-          <USelect
-            :model-value="store.settings.theme"
+        <UFormField :label="t('zone.themeLabel')" :help="t('zone.themeHint')">
+          <SegmentedControl
+            v-model="theme"
             :items="themes"
-            class="w-full sm:w-64"
-            @update:model-value="(v: string) => update({ theme: v as UserSettings['theme'] })"
+            :label="t('zone.themeLabel')"
+            class="md:max-w-[420px]"
           />
         </UFormField>
+      </SettingsGroup>
+
+      <SettingsGroup icon="i-lucide-shirt" :title="t('zone.groups.training')">
         <UFormField :label="t('zone.ageGroup')" :help="t('zone.ageGroupHelp')">
           <USelect
             :model-value="store.settings.ageGroup"
             :items="ageOptions"
-            class="w-full sm:w-64"
+            class="w-full md:w-[420px]"
             @update:model-value="(v: string) => update({ ageGroup: v })"
           />
         </UFormField>
+      </SettingsGroup>
+
+      <SettingsGroup icon="i-lucide-shield-check" :title="t('zone.groups.privacy')">
         <AnalyticsConsent />
-        <p v-if="saved" class="text-sm text-success" role="status">{{ t('zone.saved') }}</p>
-      </div>
-    </UCard>
+      </SettingsGroup>
+    </div>
+    <p
+      v-if="saved"
+      class="fixed inset-x-0 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-40 mx-auto flex w-fit items-center gap-2 rounded-full bg-primary-soft px-4 py-2 text-sm font-semibold text-primary shadow-raised lg:bottom-8"
+      role="status"
+    >
+      <UIcon name="i-lucide-check" class="size-4" />{{ t('zone.saved') }}
+    </p>
   </section>
 </template>

@@ -10,7 +10,16 @@ const enabled = computed({
 </script>
 
 <template>
-  <UFormField :label="t('analytics.title')" :help="t('analytics.body')">
-    <USwitch v-model="enabled" :aria-label="t('analytics.title')" data-testid="analytics-toggle" />
-  </UFormField>
+  <label class="flex cursor-pointer items-start gap-4">
+    <span class="min-w-0 flex-1">
+      <span class="block font-semibold text-highlighted">{{ t('analytics.title') }}</span>
+      <span class="mt-1 block text-sm text-muted">{{ t('analytics.body') }}</span>
+    </span>
+    <USwitch
+      v-model="enabled"
+      size="xl"
+      :aria-label="t('analytics.title')"
+      data-testid="analytics-toggle"
+    />
+  </label>
 </template>

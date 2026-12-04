@@ -33,11 +33,13 @@ test('pizarra: arrastra un jugador y dibuja flechas y zonas', async ({ page }) =
   await page.goto('/herramientas/pizarra')
   const canvas = page.getByTestId('board-canvas')
   await canvas.evaluate((el) => el.scrollIntoView({ block: 'center' }))
-  const box = (await canvas.boundingBox())!
+  let box = (await canvas.boundingBox())!
   const at = (fx: number, fy: number) => ({ x: box.x + box.width * fx, y: box.y + box.height * fy })
 
   await page.getByTestId('tool-player').click()
   await canvas.click({ position: { x: box.width * 0.3, y: box.height * 0.5 } })
+  // El clic puede desplazar la página (banner y barra de herramientas fijos abajo): se vuelve a medir.
+  box = (await canvas.boundingBox())!
   const item = page.getByTestId('board-item')
   const before = (await item.boundingBox())!
 

@@ -20,10 +20,13 @@ const visible = computed(() => !online.value || pending.value > 0)
   <div role="status" aria-live="polite" class="shrink-0">
     <UBadge
       v-if="visible"
-      :color="online ? 'warning' : 'neutral'"
+      :color="online ? 'primary' : 'warning'"
       variant="subtle"
+      size="lg"
       :icon="online ? 'i-lucide-refresh-cw' : 'i-lucide-wifi-off'"
       :label="label"
+      :ui="{ label: 'max-sm:sr-only' }"
+      class="min-h-8"
       data-testid="connection-status"
     />
   </div>

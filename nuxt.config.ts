@@ -12,6 +12,35 @@ export default defineNuxtConfig({
     '@vite-pwa/nuxt',
   ],
   css: ['~/assets/css/main.css'],
+  // Iconos empaquetados en el cliente: sin peticiones a la API de Iconify al arrancar (más rápido y
+  // los iconos también se ven sin conexión). Se escanean los nombres literales `i-lucide-*` de la app.
+  icon: {
+    clientBundle: {
+      scan: { globInclude: ['app/**/*.{vue,ts}'], globExclude: ['node_modules', 'dist'] },
+      // Iconos internos de Nuxt UI (selects, checkboxes, cerrar, cargando…).
+      icons: [
+        'check',
+        'chevron-down',
+        'chevron-left',
+        'chevron-right',
+        'chevron-up',
+        'minus',
+        'x',
+        'loader-circle',
+        'circle-alert',
+        'circle-check',
+        'circle-x',
+        'info',
+        'triangle-alert',
+        'ellipsis',
+        'search',
+        'plus',
+        'arrow-left',
+        'arrow-right',
+      ].map((i) => `lucide:${i}`),
+      sizeLimitKb: 256,
+    },
+  },
   content: { experimental: { nativeSqlite: true } },
   runtimeConfig: {
     public: {

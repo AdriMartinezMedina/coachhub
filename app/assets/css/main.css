@@ -1,34 +1,193 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 
+/*
+ * Tokens del design system de CoachHub (Claude Design: «CoachHub · Design System»).
+ * pitch = primario «césped»; turf = neutro con un punto de verde; bib = acento «peto».
+ */
 @theme static {
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, monospace;
 
-  --color-grass-50: #f0fdf4;
-  --color-grass-100: #dcfce7;
-  --color-grass-200: #bbf7d0;
-  --color-grass-300: #86efac;
-  --color-grass-400: #4ade80;
-  --color-grass-500: #22c55e;
-  --color-grass-600: #16a34a;
-  --color-grass-700: #15803d;
-  --color-grass-800: #166534;
-  --color-grass-900: #14532d;
-  --color-grass-950: #052e16;
+  --color-pitch-50: #edfcf2;
+  --color-pitch-100: #d3f8e0;
+  --color-pitch-200: #aaf0c6;
+  --color-pitch-300: #73e2a5;
+  --color-pitch-400: #3acb7f;
+  --color-pitch-500: #16b065;
+  --color-pitch-600: #0b8f51;
+  --color-pitch-700: #0a7244;
+  --color-pitch-800: #0c5a38;
+  --color-pitch-900: #0b4a30;
+  --color-pitch-950: #032a1a;
+
+  --color-turf-50: #f5f7f4;
+  --color-turf-100: #eef2ec;
+  --color-turf-200: #dde3db;
+  --color-turf-300: #c3ccc0;
+  --color-turf-400: #8f9c92;
+  --color-turf-500: #6b7a6f;
+  --color-turf-600: #4b5a4f;
+  --color-turf-700: #35423a;
+  --color-turf-800: #243028;
+  --color-turf-900: #111813;
+  --color-turf-950: #0a0f0c;
+
+  --color-bib: #c8f03c;
+  --color-on-bib: #1a2e05;
 }
 
 :root {
-  --ui-primary: var(--color-grass-800);
-}
-.dark {
-  --ui-primary: var(--color-grass-400);
+  --ui-radius: 0.5rem;
+  --ui-header-height: 4rem;
+  --ui-primary: var(--color-pitch-700);
+  --ui-warning: #a14a04;
+  --ui-error: #b91c1c;
+
+  --ui-bg: #ffffff;
+  --ui-bg-muted: var(--color-turf-50);
+  --ui-bg-elevated: var(--color-turf-100);
+  --ui-bg-accented: var(--color-turf-200);
+  --ui-border: var(--color-turf-200);
+  --ui-border-muted: var(--color-turf-200);
+  --ui-border-accented: var(--color-turf-300);
+  --ui-text: #1b231d;
+  --ui-text-highlighted: #0c120e;
+  --ui-text-toned: var(--color-turf-700);
+  --ui-text-muted: var(--color-turf-600);
+  --ui-text-dimmed: var(--color-turf-500);
+
+  --primary-soft: var(--color-pitch-100);
+  --shadow-card: 0 1px 2px rgb(12 18 14 / 0.06), 0 1px 1px rgb(12 18 14 / 0.04);
+  --shadow-raised: 0 12px 32px -12px rgb(12 18 14 / 0.25);
 }
 
+.dark {
+  --ui-primary: var(--color-pitch-400);
+  --ui-warning: #fbbf24;
+  --ui-error: #f87171;
+
+  --ui-bg: var(--color-turf-900);
+  --ui-bg-muted: var(--color-turf-950);
+  --ui-bg-elevated: #18211b;
+  --ui-bg-accented: var(--color-turf-800);
+  --ui-border: var(--color-turf-800);
+  --ui-border-muted: var(--color-turf-800);
+  --ui-border-accented: #33433a;
+  --ui-text: #e3ebe5;
+  --ui-text-highlighted: #ffffff;
+  --ui-text-toned: #c7d3ca;
+  --ui-text-muted: #a3b3a8;
+  --ui-text-dimmed: var(--color-turf-400);
+  --color-bib: #d4f75a;
+
+  --primary-soft: #0f2c1d;
+  --shadow-card: none;
+}
+
+@utility bg-primary-soft {
+  background-color: var(--primary-soft);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility shadow-raised {
+  box-shadow: var(--shadow-raised);
+}
+
+/* Tarjeta base: superficie, borde y sombra solo en claro. */
+@utility card {
+  border-radius: 1rem;
+  border: 1px solid var(--ui-border);
+  background-color: var(--ui-bg);
+  box-shadow: var(--shadow-card);
+}
+/* Tarjeta enlazada: el borde se vuelve primario al pasar o enfocar. */
+@utility card-link {
+  border-radius: 1rem;
+  border: 1px solid var(--ui-border);
+  background-color: var(--ui-bg);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+  &:hover {
+    border-color: var(--ui-primary);
+    box-shadow: var(--shadow-raised);
+  }
+  &:focus-visible,
+  &:has(.stretched-link:focus-visible) {
+    outline: 2px solid var(--ui-primary);
+    outline-offset: 2px;
+  }
+}
+/* Enlace que cubre toda la tarjeta (las acciones internas van en `relative z-10`). */
+.stretched-link {
+  outline: none;
+}
+.stretched-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@utility icon-tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 0.75rem;
+  background-color: var(--primary-soft);
+  color: var(--ui-primary);
+}
+
+@layer base {
+  body {
+    background-color: var(--ui-bg-muted);
+  }
+  /* En la capa base para que las utilidades de color (text-primary…) puedan sobrescribirlo. */
+  h1,
+  h2,
+  h3 {
+    color: var(--ui-text-highlighted);
+    text-wrap: balance;
+  }
+}
+/* La barra lateral es fija; este fondo la prolonga también en capturas y vistas de página completa. */
+@media (min-width: 64rem) {
+  .app-shell {
+    background: linear-gradient(
+      to right,
+      var(--ui-bg) 0 280px,
+      var(--ui-border) 280px 281px,
+      var(--ui-bg-muted) 281px
+    );
+  }
+}
+
+.prose-content {
+  max-width: 68ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
 .prose-content h2 {
-  margin-top: 1.5rem;
+  margin-top: 2rem;
   margin-bottom: 0.5rem;
   font-size: 1.25rem;
-  font-weight: 600;
+  line-height: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.prose-content h3 {
+  margin-top: 1.25rem;
+  font-size: 1.0625rem;
+  font-weight: 650;
 }
 .prose-content ul {
   list-style: disc;
@@ -39,10 +198,23 @@
   padding-left: 1.25rem;
 }
 .prose-content li {
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.375rem;
 }
-.prose-content p {
-  line-height: 1.65;
+.prose-content li::marker {
+  color: var(--ui-primary);
+}
+.prose-content strong {
+  color: var(--ui-text-highlighted);
+  font-weight: 650;
+}
+.prose-content :is(h2, h3) a {
+  color: inherit;
+  text-decoration: none;
+}
+.prose-content a {
+  color: var(--ui-primary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .board-el:focus-visible {
@@ -56,13 +228,24 @@
   left: 0.5rem;
   z-index: 100;
   padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   background: #1d4ed8;
   color: #fff;
+  font-weight: 600;
   transform: translateY(-200%);
 }
 .skip-link:focus {
   transform: none;
+}
+
+/* Barras de desplazamiento horizontales sin barra visible (chips, herramientas). */
+.scroll-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.scroll-x::-webkit-scrollbar {
+  display: none;
 }
 
 html,
@@ -74,4 +257,13 @@ button,
 a,
 [role='button'] {
   touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

@@ -5,7 +5,8 @@ import { join } from 'node:path'
 import { parse } from 'yaml'
 
 const ROOT = 'content'
-const OMIT = new Set(['diagram', 'material', 'space', 'cover'])
+// El diagrama se incluye: las tarjetas de ejercicio lo muestran en miniatura.
+const OMIT = new Set(['material', 'space', 'cover'])
 const index = {}
 
 function walk(dir) {
