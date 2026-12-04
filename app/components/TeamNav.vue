@@ -1,4 +1,5 @@
 <script setup lang="ts">
+/** Navegación de Equipo y partido como control segmentado (solo en las tres listas). */
 const { t } = useI18n()
 const route = useRoute()
 
@@ -13,18 +14,24 @@ const isActive = (to: string) =>
 </script>
 
 <template>
-  <nav class="flex flex-wrap gap-2 print:hidden" :aria-label="t('tools.team.title')">
-    <UButton
-      v-for="link in links"
-      :key="link.key"
-      :to="link.to"
-      :icon="link.icon"
-      :color="isActive(link.to) ? 'primary' : 'neutral'"
-      :variant="isActive(link.to) ? 'solid' : 'soft'"
-      :aria-current="isActive(link.to) ? 'page' : undefined"
-      :data-testid="`team-nav-${link.key}`"
-    >
-      {{ t(`tools.team.${link.key}`) }}
-    </UButton>
+  <nav class="mb-6 print:hidden" :aria-label="t('tools.team.title')">
+    <ul class="grid grid-cols-3 gap-1 rounded-xl bg-elevated p-1 sm:inline-grid sm:w-auto">
+      <li v-for="link in links" :key="link.key">
+        <NuxtLink
+          :to="link.to"
+          class="flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold transition sm:px-5"
+          :class="
+            isActive(link.to)
+              ? 'bg-default text-highlighted shadow-card ring-1 ring-default'
+              : 'text-muted hover:text-highlighted'
+          "
+          :aria-current="isActive(link.to) ? 'page' : undefined"
+          :data-testid="`team-nav-${link.key}`"
+        >
+          <UIcon :name="link.icon" class="hidden size-4.5 sm:block" />
+          {{ t(`tools.team.${link.key}`) }}
+        </NuxtLink>
+      </li>
+    </ul>
   </nav>
 </template>
