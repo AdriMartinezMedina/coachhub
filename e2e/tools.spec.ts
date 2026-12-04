@@ -23,10 +23,18 @@ test('pizarra: dibuja, deshace, guarda y recupera tras recargar', async ({ page 
   await page.getByTestId('board-name').fill('Salida de balón')
   await page.getByTestId('board-save').click()
   await expect(page.getByText('Pizarra guardada')).toBeVisible()
+  const unsaved = page.getByText('Sin guardar')
+  await expect(unsaved).toHaveCount(0)
 
   await page.reload()
-  await expect(page.getByTestId('board-item')).toHaveCount(2)
   await expect(page.getByTestId('board-name')).toHaveValue('Salida de balón')
+  // Recién abierta, una pizarra guardada no tiene cambios pendientes.
+  await expect(unsaved).toHaveCount(0)
+  await page.getByTestId('board-name').fill('Salida de balón 2')
+  await expect(unsaved).toHaveCount(1)
+  await page.getByTestId('board-name').fill('Salida de balón')
+  await expect(unsaved).toHaveCount(0)
+  await expect(page.getByTestId('board-item')).toHaveCount(2)
 })
 
 test('pizarra: arrastra un jugador y dibuja flechas y zonas', async ({ page }) => {
