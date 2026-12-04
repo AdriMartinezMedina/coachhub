@@ -12,6 +12,7 @@
 //   --scale <n>          deviceScaleFactor (por defecto 1)
 //   --format png|webp    formato de salida (por defecto webp, calidad 80)
 //   --max-width <n>      reescala las capturas más anchas (por defecto sin límite)
+//   --viewport-only      captura solo la pantalla visible, no la página entera
 //   --resume             no repite las capturas que ya existen
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -121,6 +122,7 @@ export async function capture({
   scale = 1,
   type = 'webp',
   maxWidth,
+  viewportOnly = false,
   resume = false,
 } = {}) {
   mkdirSync(out, { recursive: true })
@@ -163,7 +165,10 @@ export async function capture({
             )
             if (overflow > 0) console.warn('⚠ scroll horizontal', name, `${overflow}px`)
             const file = join(out, `${name}.${type}`)
-            const png = await page.screenshot({ fullPage: p.fullPage ?? true, type: 'png' })
+            const png = await page.screenshot({
+              fullPage: !viewportOnly && (p.fullPage ?? true),
+              type: 'png',
+            })
             let img = sharp(png)
             if (maxWidth) img = img.resize({ width: maxWidth, withoutEnlargement: true })
             writeFileSync(
@@ -198,6 +203,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     scale: args.scale ? Number(args.scale) : 1,
     type: args.format,
     maxWidth: args['max-width'] ? Number(args['max-width']) : undefined,
+    viewportOnly: args['viewport-only'] === 'true',
     resume: args.resume === 'true',
   })
   process.exit(0)
