@@ -163,7 +163,36 @@ petición externa y dejaba la app sin iconos sin conexión.
 | -------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `npm run lint`                               | 0 errores; 2 avisos `vue/html-self-closing` en `<input />` (prettier reescribe la forma que pide ESLint) |
 | `npm run typecheck`                          | sin errores                                                                                              |
-| `npm test` (Vitest)                          | 57/57                                                                                                    |
-| `npm run test:e2e` (Playwright)              | 128/128 (incluye axe WCAG 2.1 AA en 36 rutas × móvil, escritorio y móvil oscuro)                         |
+| `npm test` (Vitest)                          | 57/57 (también en 0.9.2)                                                                                 |
+| `npm run test:e2e` (Playwright)              | 128/128 en 0.9.0 y en 0.9.2 (incluye axe WCAG 2.1 AA en 36 rutas × móvil, escritorio y móvil oscuro)     |
 | `npm run cap:sync`                           | sin errores ni cambios en los proyectos nativos                                                          |
+| `npm run cap:assets` (0.9.2)                 | 100 recursos de Android y 13 de iOS regenerados con el logo nuevo                                        |
 | Capturas después (`docs/screenshots/after/`) | 238 capturas webp (móvil, tablet y escritorio, claro y oscuro), ninguna con scroll horizontal            |
+
+## 10. Publicación
+
+| Versión | Fecha      | Contenido                                                                                                                                               | PR                                    |
+| ------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| 0.9.0   | 04/12/2026 | Rediseño completo de la interfaz e iconos empaquetados en el cliente                                                                                    | #5 → develop, #6 → master, #7 sync    |
+| 0.9.1   | 04/12/2026 | Sección «Capturas» del README con 42 capturas de producción en [`docs/screenshots/`](./screenshots/) (14 vistas × 3 viewports, webp a 2x, máx. 1600 px) | #8 → develop, #9 → master, #10 sync   |
+| 0.9.2   | 04/12/2026 | Iconos y splash de Android e iOS con el logo del rediseño (`npm run cap:assets`) y arreglo de «Sin guardar» en la pizarra                               | #11 → develop, #12 → master, #13 sync |
+
+### 0.9.2 en detalle
+
+- **Iconos y splash de las apps.** Las fuentes de `resources/` eran provisionales: un balón sobre el verde anterior
+  (`#15803d`). Ahora usan el logo de la app: el trofeo de Lucide en blanco sobre `pitch-700` y, en modo oscuro, en
+  `pitch-400` sobre `turf-950` (`icon.png` / `icon-dark.png` de 1024 px y `splash.png` / `splash-dark.png` de 2732 px).
+  Con `npm run cap:assets` se regeneraron 100 recursos de Android, entre ellos el icono adaptativo, y 13 de iOS.
+- **Pizarra: «Sin guardar» al abrir una pizarra guardada.** El fallo venía de antes del rediseño. El aviso solo
+  comprobaba «no está vacía y no se acaba de guardar», así que cualquier pizarra abierta salía como pendiente. Ahora se
+  compara con una instantánea de lo último guardado (nombre y datos), y deshacer hasta ese estado también quita el
+  aviso. Además, al guardar una pizarra nueva, el cambio de URL (`?id=`) ya no la recarga, lo que antes borraba el aviso
+  «Pizarra guardada». El e2e de la pizarra lo cubre y falla con el código anterior.
+
+### Estado del despliegue
+
+Producción (<https://coachhub-tawny.vercel.app>) muestra la 0.9.1. El despliegue de la 0.9.2 falló el 04/12 a las
+17:08 porque Vercel limitó los despliegues de la cuenta durante 24 h («Deployment rate limited»). No es un fallo de
+build: la CI, que incluye `npm run generate`, pasó. Hay una tarea programada de Windows («CoachHub - redesplegar
+v0.9.2») que el 05/12 a las 18:00 despliega la etiqueta `v0.9.2` con la CLI de Vercel. Si la máquina está apagada a
+esa hora, se lanza en cuanto vuelva a estar disponible.
