@@ -130,7 +130,7 @@ de `master` a `develop`.
 
 ## 5. Qué se despliega y dónde
 
-| Rama                                | Resultado                                                                                |
-| ----------------------------------- | ---------------------------------------------------------------------------------------- |
-| `master`                            | **Producción** en Vercel: [coachhub-tawny.vercel.app](https://coachhub-tawny.vercel.app) |
-| `develop`, `feature/*`, `release/*` | **Vista previa** en Vercel (URL propia en cada _pull request_)                           |
+| Rama                                | Resultado                                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `master`                            | **Producción** en Vercel: [coachhub-tawny.vercel.app](https://coachhub-tawny.vercel.app)                                                                                                                                                                                                                                                                           |
+| `develop`, `feature/*`, `release/*` | **Nada.** Solo despliega `master`: el resto de ramas está desactivado en `vercel.json` (`git.deploymentEnabled`), porque el plan Hobby permite 100 despliegues al día para toda la cuenta y el 04/12/2026 las vistas previas lo agotaron (24 h sin poder desplegar). La CI de GitHub ya construye cada rama; para una vista previa puntual, `vercel` desde la CLI. |
