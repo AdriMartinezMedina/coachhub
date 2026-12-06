@@ -9,8 +9,9 @@ CoachHub es una SPA estática, así que Vercel solo sirve archivos (sin funcione
 - `SITE_URL` (variable del proyecto en Vercel) se usa para generar el sitemap.
 - Las rutas sin archivo propio caen en `index.html` (la SPA resuelve la ruta en el cliente).
 - Cabeceras de seguridad y caché larga para los assets con hash.
-- Cada push a `master` (al publicar una versión) despliega en producción; `develop` y las ramas `feature/*`
-  generan despliegues de vista previa, sin las variables de producción (integración Git de Vercel). Ver
+- Cada push a `master` (al publicar una versión) despliega en producción. Las demás ramas no despliegan
+  (`git.deploymentEnabled` en `vercel.json`): el plan Hobby permite 100 despliegues al día para toda la cuenta y el
+  04/12/2026 las vistas previas lo agotaron. Para una vista previa puntual, `vercel` desde la CLI. Ver
   [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 Sin las variables de Supabase la web funciona en **modo local**: todo se guarda en el dispositivo y el inicio de
